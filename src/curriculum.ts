@@ -72,7 +72,7 @@ export const CURRICULUM_G2: UnitEntry[] = [
   {
     unit: 'الفصل الأول', title: 'تكنولوجيا المعلومات والمجتمع',
     lessons: [
-      { n: 1, title: 'المجتمع وتكنولوجيا المعلومات' },
+      { n: 1, title: 'تطور تكنولوجيا المعلومات والتحول الاجتماعي', en: 'Evolution of IT & Social Transformation', icon: '🏛️', board: 'u1l1', badge: 'جديد' },
       { n: 2, title: 'أمن المعلومات والمشاكل الرقمية' },
     ],
   },
@@ -100,6 +100,21 @@ export const CURRICULUM_G2: UnitEntry[] = [
       { n: 2, title: 'تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية', en: 'Information Design & Website UX', icon: '🧠', board: 'u4l2' },
       { n: 3, title: 'طرق تقييم المواقع الإلكترونية', en: 'Website Evaluation Methods', icon: '🔍', board: 'u4l3' },
       { n: 4, title: 'عملية التحسين التكراري للمواقع الإلكترونية', en: 'Iterative Website Optimization Process', icon: '🔄', board: 'u4l4' },
+    ],
+  },
+  {
+    unit: 'الفصل الخامس', title: 'جمع البيانات وتحليلها',
+    lessons: [
+      { n: 1, title: 'طرق جمع البيانات (الأولية والثانوية)', en: 'Data Collection Methods', icon: '📊', board: 'u5l1' },
+      { n: 2, title: 'تنظيف البيانات وتحويلها', en: 'Data Cleaning & Transformation', icon: '🧹', board: 'u5l2' },
+      { n: 3, title: 'البيانات المفتوحة وواجهات برمجة التطبيقات (APIs)', en: 'Open Data & APIs', icon: '🔓', board: 'u5l3' },
+    ],
+  },
+  {
+    unit: 'الفصل السادس', title: 'تحليل البيانات والتواصل',
+    lessons: [
+      { n: 1, title: 'الاستدلال الإحصائي (التقدير واختبار الفرضيات)', en: 'Statistical Inference', icon: '🎯', board: 'u6l1' },
+      { n: 2, title: 'استخدام تحليل الانحدار وتقييمه', en: 'Regression Analysis & Evaluation', icon: '📈', board: 'u6l2' },
     ],
   },
 ];
