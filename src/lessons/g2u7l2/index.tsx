@@ -1,0 +1,112 @@
+// Grade 2 · Unit 7 · Lesson 2 — Neural Networks & Deep Learning (الشبكات العصبية والتعلم العميق)
+import type { FrameDef, LessonDef } from '../../board/types';
+import { Eyebrow, Title } from '../../kit/blocks';
+import { OrderActivity, QuestionList, RevealCard, ScoredQuiz } from '../../kit/questions';
+import { APPLIED, CHECKS, ORDERS, QUIZ } from './data';
+import { intro, part1 } from './scenes1';
+import { part2 } from './scenes2';
+import { SCRIPT, TAG } from './script';
+import { Tag } from '../../sketch/Sketch';
+
+const check = (id: string, title: string, items: typeof CHECKS[string], h?: number): FrameDef => ({
+  id,
+  title: `✋ ${title}`,
+  h,
+  notes: <p>اسأل الطلاب أولاً واجعلهم يفكرون، ثم اضغط الإجابة مع التفسير المكتوب أسفلها.</p>,
+  render: () => (
+    <>
+      <Eyebrow>✋ تأكد من فهمك</Eyebrow>
+      <Title>{title}</Title>
+      <QuestionList className="grid gap-3 mt-4" items={items} />
+    </>
+  ),
+});
+
+const order = (id: string, title: string, o: { steps: string[]; done: string }, h?: number): FrameDef => ({
+  id,
+  title: `✋ ${title}`,
+  h,
+  notes: <p>رتّب الخطوات بالضغط عليها. الخطوة غير المتطابقة تهتز لتصحيح المسار.</p>,
+  render: () => (
+    <>
+      <Eyebrow>✋ تأكد من فهمك</Eyebrow>
+      <Title>{title}</Title>
+      <div className="mt-4"><OrderActivity {...o} /></div>
+    </>
+  ),
+});
+
+const lesson: LessonDef = {
+  id: 'g2u7l2',
+  title: 'الشبكات العصبية والتعلم العميق',
+  subtitle: 'مفهوم الشبكة العصبية · الطبقات الثلاث · الخلية والوزن والانحياز · التدريب والخسارة · التعميم والتعلم العميق',
+  sections: [
+    {
+      title: '١ · الشبكة العصبية والطبقات والخلية العصبية',
+      frames: [
+        ...intro,
+        part1[0], // intro-and-neural-networks
+        part1[1], // neural-components
+        part1[2], // neuron-and-weights
+        part2[0], // neuron-operation-math
+        check('check-layers', 'تأكد من فهمك لطبقات الشبكة العصبية وعمل الخلية', CHECKS.layersAndNeuron),
+      ],
+    },
+    {
+      title: '٢ · التدريب والانتشار العكسي والتعميم والتعلم العميق',
+      frames: [
+        part2[1], // training-loss-backprop
+        part2[2], // stages-generalization-overfitting
+        part2[3], // deep-learning-and-compare
+        check('check-training', 'تأكد من فهمك للتدريب والتعميم وفرط التخصيص', CHECKS.trainingAndDeep),
+        order('order-neuron', 'رتّب خطوات عمل الخلية العصبية بالترتيب الصحيح', ORDERS.neuronSteps),
+      ],
+    },
+    {
+      title: '٣ · التقييم وبنك الأسئلة على الدرس',
+      frames: [
+        {
+          id: 'quiz',
+          title: 'اختيار من متعدد (Quiz)',
+          h: 1150,
+          render: () => (
+            <>
+              <Eyebrow>📝 التقييم · ١</Eyebrow>
+              <ScoredQuiz title="اختبر فهمك لدرس الشبكات العصبية والتعلم العميق" items={QUIZ} />
+            </>
+          ),
+        },
+        {
+          id: 'applied',
+          title: 'أسئلة تطبيقية وسيناريوهات من الحياة',
+          h: 950,
+          render: () => (
+            <>
+              <Eyebrow>📝 التقييم · ٢</Eyebrow>
+              <Title>مواقف تطبيقية: فكّر واكشف الإجابة</Title>
+              <div className="grid grid-cols-2 gap-3 mt-4 items-start">
+                {APPLIED.map(([q, a]) => <RevealCard key={q} q={q} a={a} />)}
+              </div>
+            </>
+          ),
+        },
+      ],
+    },
+  ],
+};
+
+/** Attach each frame's narration script and story tag */
+export const g2u7l2: LessonDef = {
+  ...lesson,
+  sections: lesson.sections.map(sec => ({
+    ...sec,
+    frames: sec.frames.map(f => {
+      const tag = TAG[f.id];
+      return {
+        ...f,
+        script: SCRIPT[f.id] ?? f.script,
+        render: tag ? () => <>{f.render()}<Tag kind={tag} /></> : f.render,
+      };
+    }),
+  })),
+};

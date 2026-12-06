@@ -1,19 +1,19 @@
-// Board scenes · Grade 2 · Unit 7 · Lesson 1 · Part 1: Intro, Meaning, Traditional vs ML, Supervised Learning
+// Board scenes · Grade 2 · Unit 7 · Lesson 1 · Part 1: Intro, 4 Parts of ML, Traditional vs ML, Supervised Learning
 import type { FrameDef } from '../../board/types';
 import { Box, Doodle, Heading, Line, Num, Place, Scene, Txt, Underline } from '../../sketch/Sketch';
-import { CatVsDogVisualSvg, SpamClassifierSvg, SupervisedPetsSvg, TraditionalVsMlSvg } from './visuals';
+import { CatIntroSvg, MlTrainingPredictSvg, SupervisedCatDogSvg, ThreeParadigmsSvg, TraditionalVsMlSvg } from './visuals';
 
 const STOPS = [
-  'مقدمة: قطة أم كلب؟',
+  'مقدمة: كيف يتعلم الكمبيوتر؟',
   'تعريف التعلم الآلي',
+  'الأجزاء الأربعة للتعلم الآلي',
   'البرمجة التقليدية vs التعلم الآلي',
   'التعلم الخاضع للإشراف والوسم',
-  'التعلم غير الخاضع للإشراف',
-  'التعلم المعزز (State·Action·Reward)',
-  'التصنيف (Classification)',
+  'التعلم غير الخاضع للإشراف والتجميع',
+  'التعلم المعزز ومقارنة الأنواع',
+  'التصنيف (Classification) ومراحله',
   'السمة (Feature)',
-  'التجميع (Clustering) والمقارنة',
-  'التحيز والصندوق الأسود والملخص 🏁',
+  'التطبيق والتقييم 🏁',
 ];
 
 const STOP_PTS: [number, number][] = [
@@ -36,16 +36,16 @@ export const intro: FrameDef[] = [
       <Scene>
         <Txt x={640} y={110} size={28} c="purple">الصف الثاني الثانوي · بكالوريا · الفصل السابع · الدرس الأول (7-1)</Txt>
         <Txt x={640} y={205} size={56}>أساسيات التعلم الآلي</Txt>
-        <Txt x={640} y={272} size={38} c="blue">تعلم الأنماط · الأنواع الثلاثة · التصنيف والتجميع · التحيز والصندوق الأسود</Txt>
-        <Underline x={300} y={312} w={680} c="blue" />
-        <Txt x={640} y={360} size={26} c="blue">Machine Learning · Supervised · Unsupervised · Reinforcement · Bias &amp; Black Box</Txt>
+        <Txt x={640} y={272} size={36} c="blue">البيانات والأنماط · البرمجة التقليدية vs التعلم الآلي · الأنواع الثلاثة · التصنيف والسمة</Txt>
+        <Underline x={280} y={312} w={720} c="blue" />
+        <Txt x={640} y={360} size={25} c="blue">Machine Learning · Supervised · Unsupervised · Reinforcement · Classification · Feature</Txt>
 
         {[
           ['🤖', 'التعلم الآلي'],
-          ['🏷️', 'التصنيف والوسم'],
-          ['🧩', 'التجميع والسمات'],
+          ['📊', 'البيانات والأنماط'],
+          ['🏷️', 'الوسم والتصنيف'],
+          ['🧩', 'التجميع والعناقيد'],
           ['🎮', 'التعلم المعزز'],
-          ['⚖️', 'التحيز والصندوق الأسود'],
         ].map(([icon, label], i) => (
           <Doodle
             key={label}
@@ -76,7 +76,7 @@ export const intro: FrameDef[] = [
       <Scene>
         <Heading>خريطة محطات أساسيات التعلم الآلي 🗺️</Heading>
         <Box x={110} y={135} w={1060} h={95} c="pink" fill="pink" size={22} tc="ink">
-          ❓ إزاي الكمبيوتر يقدر يتعلم من البيانات والأمثلة بدل ما نكتب له كل قاعدة يدوياً، وإيه حدوده ومخاطره؟
+          ❓ هل الكمبيوتر يقدر يتعلم من غير ما نكتب له كل خطوة يعملها، وكيف يتعلم الأنماط ويصنّف أو يجمّع البيانات؟
         </Box>
         <Line at={1} c="ink" sw={3} dashed pts={[...STOP_PTS.slice(0, 5), [200, 330], [140, 438], [200, 545], ...STOP_PTS.slice(5)]} />
         {STOP_PTS.map(([x, y], i) => (
@@ -93,63 +93,135 @@ export const intro: FrameDef[] = [
 export const part1: FrameDef[] = [
   {
     id: 'intro-and-meaning',
-    title: 'مقدمة الدرس وتعريف التعلم الآلي',
+    title: 'المقدمة وما المقصود بالتعلم الآلي',
     scene: true,
     notes: (
       <>
-        <p><b>مقدمة الدرس + ١. يعني إيه التعلم الآلي؟</b></p>
-        <p>مثال القطة والكلب، تعريف كتاب الوزارة، التوضيح المبسط، ومثال تمييز البريد المزعج.</p>
+        <p><b>مقدمة الدرس + ١. ما المقصود بالتعلم الآلي؟</b></p>
+        <p>مثال صور القطط المختلفة، ثم تعريف كتاب الوزارة وتوضيحه بأسلوب مبسط.</p>
       </>
     ),
     render: () => (
       <Scene>
-        <Heading sub="لماذا نحتاج التعلم الآلي بدلاً من كتابة كل قاعدة يدوياً؟">
-          ١ · مقدمة الدرس ومعنى التعلم الآلي 🤖
+        <Heading sub="هل الكمبيوتر يقدر يتعلم من غير ما نكتب له كل خطوة يعملها؟">
+          ١ · مقدمة الدرس وما المقصود بالتعلم الآلي 🤖
         </Heading>
 
-        {/* Right column: Cat vs Dog intro + Definition */}
+        {/* Right: Intro */}
         <Place x={50} y={115} w={575} h={570} at={1}>
-          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--border)] h-full flex flex-col justify-between gap-3 shadow-md text-right font-sans" dir="rtl">
-            <div className="rounded-xl bg-[var(--warn-soft)] border border-[var(--warn)] p-3">
-              <div className="font-black text-[var(--warn)] text-[14px] mb-1">🐱 لو عايزين نعلّم الكمبيوتر يفرّق بين صورة قطة وصورة كلب</div>
-              <p className="text-[12.5px] text-[var(--text)] font-semibold leading-relaxed mb-2">
-                صعب نكتب كل المواصفات يدوياً؛ هنلاقي إن كتابة كل القواعد يدوياً صعبة جداً، ومن هنا ظهرت فكرة <b>التعلم الآلي (Machine Learning)</b>.
+          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--warn)] h-full flex flex-col justify-between gap-3 shadow-md text-right font-sans" dir="rtl">
+            <div className="rounded-xl bg-[var(--warn-soft)] border border-[var(--warn)] p-3.5">
+              <div className="font-black text-[var(--warn)] text-[14.5px] mb-1.5">🐱 مثال من حياتنا: تخيّل أول مرة تشوف قطة</div>
+              <p className="text-[12.5px] text-[var(--text)] font-semibold leading-relaxed">
+                حد قالك دي قطة، وبدأ يوريك صور قطط مختلفة: <b>قطة بيضاء · قطة سوداء · قطة صغيرة · قطة كبيرة · قطة واقفة وقطة نايمة</b>. بعد ما تشوف صور كتير، هتبدأ تعرف شكل القطة، ولما تشوف صورة جديدة غالباً هتقدر تميّزها.
               </p>
-              <CatVsDogVisualSvg />
             </div>
 
-            <div className="rounded-xl bg-[var(--info-soft)] border border-[var(--info)] p-3.5">
-              <div className="font-black text-[var(--info)] text-[14px] mb-1">💡 يعني إيه التعلم الآلي؟</div>
-              <p className="text-[12.5px] text-[var(--text)] font-bold leading-relaxed">
+            <CatIntroSvg />
+
+            <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3 text-[13px] text-[var(--text)] font-bold text-center">
+              ✓ الكمبيوتر يعمل حاجة مشابهة: بياخد مجموعة بيانات وأمثلة، ويتعلم منها أنماطاً تساعده ينفذ مهمة معينة على بيانات جديدة.
+            </div>
+          </div>
+        </Place>
+
+        {/* Left: Official definition */}
+        <Place x={645} y={115} w={585} h={570} at={2}>
+          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--info)] h-full flex flex-col justify-center gap-4 shadow-md text-right font-sans" dir="rtl">
+            <div className="rounded-xl bg-[var(--info-soft)] border border-[var(--info)] p-4">
+              <div className="font-black text-[var(--info)] text-[15px] mb-2">
+                💡 ما المقصود بالتعلم الآلي؟
+              </div>
+              <p className="text-[13.5px] text-[var(--text)] font-bold leading-relaxed">
                 <span className="text-[var(--info)] font-black">التعريف <span className="text-[10px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
-                مجال يستخدم خوارزميات تتعلم أنماطاً من البيانات لبناء نموذج يؤدي مهمة محددة، مثل التنبؤ أو التصنيف أو دعم قرار على بيانات جديدة. وهو أحد الأساليب الرئيسة المستخدمة في بناء أنظمة الذكاء الاصطناعي.
+                تقنية تتعلم الأنماط والانتظامات من كميات كبيرة من البيانات بحيث يمكن إصدار أحكام وتنبؤات على بيانات جديدة.
               </p>
-              <p className="text-[12.5px] text-[var(--text)] mt-2 leading-relaxed">
-                <b>بمعنى أبسط:</b> بدل ما الإنسان يكتب للكمبيوتر كل القواعد اللي يمشي عليها، بنديله بيانات وأمثلة، والكمبيوتر يتعلم منها الأنماط، وبعد كده يستخدم اللي اتعلمه علشان يتعامل مع بيانات جديدة.
+            </div>
+
+            <div className="rounded-xl bg-[var(--safe-soft)] border border-[var(--safe)] p-4">
+              <div className="font-black text-[var(--safe)] text-[14.5px] mb-1.5">✨ بمعنى أبسط</div>
+              <p className="text-[13.5px] text-[var(--text)] font-semibold leading-relaxed">
+                التعلم الآلي هو إننا ندي الكمبيوتر <b>بيانات وأمثلة</b>، وهو يتعلم منها <b>العلاقات والأنماط</b>، وبعد كده يستخدم اللي اتعلمه علشان يتعامل مع <b>بيانات جديدة</b> ويطلع توقع أو قرار.
+              </p>
+            </div>
+          </div>
+        </Place>
+      </Scene>
+    ),
+  },
+  {
+    id: 'definition-four-parts',
+    title: 'تفكيك تعريف التعلم الآلي: ٤ أجزاء رئيسية',
+    scene: true,
+    notes: (
+      <>
+        <p><b>تفصيل التعريف كلمة كلمة:</b> أولاً البيانات (Data)، ثانياً الأنماط والانتظامات (Patterns)، ثالثاً التنبؤ (Prediction)، رابعاً بيانات جديدة (New Data).</p>
+      </>
+    ),
+    render: () => (
+      <Scene>
+        <Heading sub="البيانات (Data) · الأنماط (Patterns) · التنبؤ (Prediction) · بيانات جديدة (New Data)">
+          ١ · تفكيك تعريف التعلم الآلي (٤ خطوات مترابطة) 🔍
+        </Heading>
+
+        {/* Right: Data + Table */}
+        <Place x={50} y={112} w={575} h={575} at={1}>
+          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--info)] h-full flex flex-col justify-between gap-2.5 shadow-md text-right font-sans" dir="rtl">
+            <div className="rounded-xl bg-[var(--info-soft)] border border-[var(--info)] p-3">
+              <div className="font-black text-[var(--info)] text-[14px]">أولاً: البيانات (Data) — بيانات التدريب</div>
+              <p className="text-[12.2px] text-[var(--text)] font-semibold mt-1">
+                هي المعلومات اللي بندخلها للكمبيوتر علشان يتعلم منها. مثال: لو عايزين نعلمه يتوقع نتيجة طالب:
+              </p>
+              <table className="w-full text-[11.8px] border-collapse bg-[var(--surface)] rounded-xl overflow-hidden border border-[var(--border)] text-[var(--text)] mt-2">
+                <thead>
+                  <tr className="border-b border-[var(--border)] text-[var(--warn)]">
+                    <th className="py-1.5 px-2 text-right">الطالب</th>
+                    <th className="py-1.5 px-2 text-right">درجاته السابقة</th>
+                    <th className="py-1.5 px-2 text-right">الحضور</th>
+                    <th className="py-1.5 px-2 text-right">النتيجة</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border)] font-semibold">
+                  <tr><td className="py-1 px-2">أحمد</td><td className="py-1 px-2">85</td><td className="py-1 px-2">95%</td><td className="py-1 px-2 text-[var(--safe)] font-black">ناجح</td></tr>
+                  <tr><td className="py-1 px-2">محمد</td><td className="py-1 px-2">40</td><td className="py-1 px-2">60%</td><td className="py-1 px-2 text-[var(--danger)] font-black">يحتاج دعم</td></tr>
+                  <tr><td className="py-1 px-2">سارة</td><td className="py-1 px-2">92</td><td className="py-1 px-2">98%</td><td className="py-1 px-2 text-[var(--safe)] font-black">ناجحة</td></tr>
+                  <tr><td className="py-1 px-2">منى</td><td className="py-1 px-2">55</td><td className="py-1 px-2">70%</td><td className="py-1 px-2 text-[var(--danger)] font-black">تحتاج دعم</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="rounded-xl bg-[var(--primary-soft)] border border-[var(--primary)] p-3">
+              <div className="font-black text-[var(--primary)] text-[14px]">ثانياً: الأنماط والانتظامات (Patterns)</div>
+              <p className="text-[12px] text-[var(--text)] font-semibold mt-1">
+                الكمبيوتر يحاول يكتشف العلاقات المتكررة الموجودة في البيانات (مثلاً: الطلاب اللي درجاتهم السابقة مرتفعة وحضورهم منتظم غالباً يحققون نتائج جيدة).
+              </p>
+              <p className="text-[11.5px] text-[var(--warn)] font-black mt-1">
+                ⚠️ خد بالك: ده نمط اكتشفه من البيانات، مش قاعدة مؤكدة تنطبق على كل طالب.
               </p>
             </div>
           </div>
         </Place>
 
-        {/* Left column: Spam example */}
-        <Place x={645} y={115} w={585} h={570} at={2}>
-          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--safe)] h-full flex flex-col justify-between gap-3 shadow-md text-right font-sans" dir="rtl">
-            <div>
-              <div className="font-black text-[var(--safe)] text-[15px] mb-2">📧 مثال بسيط: تمييز رسائل البريد المزعجة</div>
-              <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3.5 text-[13px] text-[var(--text)] font-semibold leading-relaxed space-y-2">
-                <p>عايزين نعلّم الكمبيوتر يميّز رسائل البريد المزعجة، فنديله أمثلة كثيرة:</p>
-                <ul className="list-disc pr-5 space-y-1">
-                  <li>رسائل مزعجة ونعرفه إنها <b>مزعجة</b>.</li>
-                  <li>رسائل عادية ونعرفه إنها <b>عادية</b>.</li>
-                </ul>
-                <p>بعد ما يتدرب، لما توصله رسالة جديدة يحاول يتوقع هل هي مزعجة ولا عادية.</p>
-              </div>
+        {/* Left: Prediction + New Data + Visual */}
+        <Place x={645} y={112} w={585} h={575} at={2}>
+          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--safe)] h-full flex flex-col justify-between gap-2.5 shadow-md text-right font-sans" dir="rtl">
+            <div className="rounded-xl bg-[var(--safe-soft)] border border-[var(--safe)] p-3">
+              <div className="font-black text-[var(--safe)] text-[14px]">ثالثاً: التنبؤ (Prediction)</div>
+              <p className="text-[12.2px] text-[var(--text)] font-semibold mt-1">
+                استخدام اللي اتعلمه الكمبيوتر علشان يتوقع نتيجة بيانات جديدة (مثلاً نديله بيانات طالب جديد فيتوقع هل محتاج دعم دراسي أم لا).
+              </p>
             </div>
 
-            <SpamClassifierSvg />
+            <MlTrainingPredictSvg />
 
-            <div className="rounded-xl bg-[var(--safe-soft)] border border-[var(--safe)] p-3 text-[13px] text-[var(--text)] font-bold text-center">
-              ✓ إذن الكمبيوتر لم نكتب له كل قاعدة بنفسنا، لكنه تعلّم أنماطاً من الأمثلة.
+            <div className="rounded-xl bg-[var(--warn-soft)] border border-[var(--warn)] p-3">
+              <div className="font-black text-[var(--warn)] text-[14px]">رابعاً: بيانات جديدة (New Data)</div>
+              <p className="text-[12px] text-[var(--text)] font-semibold mt-1 leading-relaxed">
+                بيانات الكمبيوتر مشافهاش أثناء التدريب؛ هدفنا مش إن الكمبيوتر <b>يحفظ</b> الأمثلة، لكن <b>يتعلم منها</b> ويقدر يتعامل مع أمثلة جديدة.
+              </p>
+              <p className="text-[11.8px] text-[var(--text)] font-bold mt-1">
+                🐱 <b>مثال:</b> لو درّبنا الكمبيوتر على صور 100 قطة، وبعد كده عرضنا صورة قطة مختلفة تماماً، يستخدم الأنماط اللي اتعلمها ليتوقع إن الصورة لقطة.
+              </p>
             </div>
           </div>
         </Place>
@@ -163,125 +235,149 @@ export const part1: FrameDef[] = [
     notes: (
       <>
         <p><b>٢. الفرق بين البرمجة التقليدية والتعلم الآلي</b></p>
-        <p>مخطط الفرق بين الطريقتين ومثال درجة النجاح (50 فأكثر).</p>
+        <p>مثال البريد المزعج، المخططين، جدول المقارنة، وملاحظة عملية الجمع البسيطة.</p>
       </>
     ),
     render: () => (
       <Scene>
-        <Heading sub="إمتى نكتب القواعد بنفسنا، وإمتى نخلي الكمبيوتر يتعلم الأنماط؟">
+        <Heading sub="مثال برنامج يحدد إذا كانت الرسالة الإلكترونية مزعجة أم عادية">
           ٢ · الفرق بين البرمجة التقليدية والتعلم الآلي ⚙️
         </Heading>
 
-        <Place x={60} y={115} w={1160} h={285} at={1}>
-          <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--border)] h-full flex items-center justify-center shadow-md">
+        <Place x={50} y={110} w={1180} h={215} at={1}>
+          <div className="p-2.5 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--border)] h-full flex items-center justify-center shadow-md">
             <TraditionalVsMlSvg />
           </div>
         </Place>
 
-        <Place x={60} y={415} w={740} h={270} at={2}>
-          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--primary)] h-full flex flex-col justify-center gap-2.5 shadow-md text-right font-sans" dir="rtl">
-            <div className="font-black text-[var(--primary)] text-[15px]">🎓 مثال من الحياة اليومية: هل الطالب ناجح أم راسب؟</div>
-            <div className="rounded-xl bg-[var(--info-soft)] border border-[var(--info)] p-3 text-[13px] text-[var(--text)] font-semibold">
-              <b className="text-[var(--info)]">في البرمجة التقليدية:</b> نكتب قاعدة إن الدرجة <b>50 أو أكثر</b> تعني ناجح.
+        {/* Bottom Right: Examples of both */}
+        <Place x={50} y={338} w={575} h={350} at={2}>
+          <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--info)] h-full flex flex-col justify-between gap-2 shadow-md text-right font-sans" dir="rtl">
+            <div className="rounded-xl bg-[var(--info-soft)] border border-[var(--info)] p-2.5 text-[12px] text-[var(--text)] font-semibold">
+              <div className="font-black text-[var(--info)] text-[13px] mb-1">الطريقة الأولى: البرمجة التقليدية (المبرمج يكتب القواعد)</div>
+              <ul className="list-disc pr-4 space-y-0.5">
+                <li>لو الرسالة فيها كلمة معينة ➔ زوّد احتمال إنها مزعجة.</li>
+                <li>لو المرسل معروف ➔ اعتبرها رسالة عادية.</li>
+                <li>لو الرسالة فيها علامات كثيرة ➔ افحصها.</li>
+              </ul>
             </div>
-            <div className="rounded-xl bg-[var(--safe-soft)] border border-[var(--safe)] p-3 text-[13px] text-[var(--text)] font-semibold">
-              <b className="text-[var(--safe)]">في التعلم الآلي:</b> ممكن نستخدم بيانات طلاب سابقين، مثل درجاتهم ونتائجهم، ليتعلم النموذج أنماطاً تساعده على التنبؤ بنتيجة طالب جديد.
+            <div className="rounded-xl bg-[var(--safe-soft)] border border-[var(--safe)] p-2.5 text-[12px] text-[var(--text)] font-semibold">
+              <div className="font-black text-[var(--safe)] text-[13px] mb-1">الطريقة الثانية: التعلم الآلي</div>
+              <p>بدل ما نكتب كل القواعد، ندي الكمبيوتر أمثلة كثيرة لرسائل مصنفة بالفعل (رسالة مزعجة / رسالة عادية)، فيتعلم الأنماط ويصنّف رسائل جديدة.</p>
             </div>
           </div>
         </Place>
 
-        <Place x={820} y={415} w={400} h={270} at={3}>
-          <div className="p-4 rounded-2xl bg-[var(--warn-soft)] border-2 border-[var(--warn)] h-full flex flex-col justify-center gap-2 shadow-md text-right font-sans" dir="rtl">
-            <div className="font-black text-[var(--warn)] text-[16px]">📌 ملحوظة مهمة</div>
-            <p className="text-[14px] text-[var(--text)] font-bold leading-relaxed">
-              لو عندنا قاعدة واضحة وبسيطة زي شرط النجاح (50 فأكثر)، مش لازم نستخدم التعلم الآلي؛ <b>البرمجة العادية تكفي</b>.
-            </p>
+        {/* Bottom Left: Table + Note */}
+        <Place x={645} y={338} w={585} h={350} at={3}>
+          <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--primary)] h-full flex flex-col justify-between gap-2 shadow-md text-right font-sans" dir="rtl">
+            <table className="w-full text-[12px] border-collapse bg-[var(--surface)] rounded-xl overflow-hidden border border-[var(--border)] text-[var(--text)]">
+              <thead>
+                <tr className="bg-[var(--primary-soft)] text-[var(--primary)]">
+                  <th className="py-2 px-2.5 text-right font-black">وجه المقارنة</th>
+                  <th className="py-2 px-2.5 text-right font-black">البرمجة التقليدية</th>
+                  <th className="py-2 px-2.5 text-right font-black">التعلم الآلي</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)] font-bold">
+                <tr>
+                  <td className="py-2 px-2.5">القواعد</td>
+                  <td className="py-2 px-2.5">يكتبها المبرمج</td>
+                  <td className="py-2 px-2.5 text-[var(--safe)]">يتعلمها النموذج من البيانات</td>
+                </tr>
+                <tr>
+                  <td className="py-2 px-2.5">دور البيانات</td>
+                  <td className="py-2 px-2.5">مدخلات للتنفيذ</td>
+                  <td className="py-2 px-2.5 text-[var(--safe)]">أمثلة للتعلم</td>
+                </tr>
+                <tr>
+                  <td className="py-2 px-2.5">النتيجة</td>
+                  <td className="py-2 px-2.5">تنفيذ القواعد</td>
+                  <td className="py-2 px-2.5 text-[var(--safe)]">توقع أو قرار مبني على الأنماط</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div className="rounded-xl bg-[var(--warn-soft)] border border-[var(--warn)] p-2.5 text-[12px] text-[var(--text)] font-bold">
+              <span className="text-[var(--warn)] font-black">📌 معلومة مهمة: </span>
+              مش معنى كده إن التعلم الآلي أفضل في كل حاجة؛ لو عايزين نحسب <b>مجموع عددين</b> تكفي عملية جمع بسيطة. التعلم الآلي مفيد خصوصاً لما تكون المشكلة معقدة ويصعب كتابة قواعدها يدوياً.
+            </div>
           </div>
         </Place>
       </Scene>
     ),
   },
   {
-    id: 'supervised-learning',
-    title: 'أنواع التعلم الآلي وأولاً: التعلم الخاضع للإشراف',
+    id: 'three-types-and-supervised',
+    title: 'الأنواع الثلاثة وأولاً: التعلم الخاضع للإشراف',
     scene: true,
     notes: (
       <>
-        <p><b>٣. أنواع التعلم الآلي + أولاً: التعلم الخاضع للإشراف ومصطلح الوسم (Label)</b></p>
+        <p><b>٣. الأنواع الثلاثة للتعلم الآلي + النوع الأول: التعلم الخاضع للإشراف (Supervised) + الوسم (Label)</b></p>
       </>
     ),
     render: () => (
       <Scene>
-        <Heading sub="نظرة على الأنواع الثلاثة ثم تفصيل النوع الأول: التعلم الخاضع للإشراف">
-          ٣ · أنواع التعلم الآلي — أولاً: التعلم الخاضع للإشراف 🏷️
+        <Heading sub="السؤال الأهم: إيه نوع البيانات اللي الكمبيوتر بيتعلم منها؟">
+          ٣ · الأنواع الثلاثة — أولاً: التعلم الخاضع للإشراف 🏷️
         </Heading>
 
-        {/* Top strip: 3 types overview */}
-        <Place x={50} y={110} w={1180} h={135} at={1}>
-          <div className="grid grid-cols-3 gap-3 h-full text-right font-sans" dir="rtl">
-            <div className="rounded-2xl bg-[var(--info-soft)] border-2 border-[var(--info)] p-3 shadow-sm">
-              <div className="font-black text-[var(--info)] text-[13.5px]">١. التعلم الخاضع للإشراف (Supervised)</div>
-              <p className="text-[12px] text-[var(--text)] font-semibold mt-1">بيانات معها إجابات صحيحة، وبعد التدريب يتنبأ بإجابات بيانات جديدة.</p>
-            </div>
-            <div className="rounded-2xl bg-[var(--safe-soft)] border-2 border-[var(--safe)] p-3 shadow-sm">
-              <div className="font-black text-[var(--safe)] text-[13.5px]">٢. غير الخاضع للإشراف (Unsupervised)</div>
-              <p className="text-[12px] text-[var(--text)] font-semibold mt-1">بيانات بدون إجابات جاهزة؛ يكتشف الأنماط والتجمعات بنفسه.</p>
-            </div>
-            <div className="rounded-2xl bg-[var(--primary-soft)] border-2 border-[var(--primary)] p-3 shadow-sm">
-              <div className="font-black text-[var(--primary)] text-[13.5px]">٣. التعلم المعزز (Reinforcement)</div>
-              <p className="text-[12px] text-[var(--text)] font-semibold mt-1">يتعلم بالتجربة والتفاعل مع البيئة ويحصل على مكافآت.</p>
-            </div>
+        {/* Top overview SVG */}
+        <Place x={50} y={108} w={1180} h={155} at={1}>
+          <div className="p-2 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--border)] h-full flex items-center justify-center shadow-sm">
+            <ThreeParadigmsSvg />
           </div>
         </Place>
 
-        {/* Bottom Left: Supervised details + table */}
-        <Place x={50} y={260} w={600} h={430} at={2}>
-          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--info)] h-full flex flex-col justify-between gap-2.5 shadow-md text-right font-sans" dir="rtl">
-            <div>
-              <div className="font-black text-[var(--info)] text-[15px] mb-1">أولاً: التعلم الخاضع للإشراف (Supervised Learning)</div>
-              <p className="text-[13px] text-[var(--text)] font-bold">
-                <span className="text-[var(--info)] font-black">التعريف <span className="text-[10px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
-                يتعلم من أمثلة موسومة (يعني كل مثال معاه الإجابة الصحيحة بتاعته).
+        {/* Bottom Right: Supervised + Cat/Dog */}
+        <Place x={50} y={276} w={575} h={412} at={2}>
+          <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--info)] h-full flex flex-col justify-between gap-2 shadow-md text-right font-sans" dir="rtl">
+            <div className="rounded-xl bg-[var(--info-soft)] border border-[var(--info)] p-2.5">
+              <div className="font-black text-[var(--info)] text-[14px]">النوع الأول: التعلم الخاضع للإشراف (Supervised Learning)</div>
+              <p className="text-[12.2px] text-[var(--text)] font-bold mt-1">
+                <span className="text-[var(--info)] font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                يتعلم من أمثلة موسومة (كل مثال معاه الإجابة الصحيحة المعروفة).
               </p>
             </div>
 
-            <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3">
-              <div className="font-black text-[var(--info)] text-[12.5px] mb-1.5">مثال: صور حيوانات، وكل صورة مكتوب عليها نوع الحيوان</div>
-              <table className="w-full text-[12.5px] border-collapse text-[var(--text)]">
-                <thead>
-                  <tr className="border-b border-[var(--border)] text-[var(--warn)]">
-                    <th className="py-1.5 px-2 text-right">الصورة</th>
-                    <th className="py-1.5 px-2 text-right">الوسم</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border)] font-semibold">
-                  <tr><td className="py-1.5 px-2">صورة قطة 🐱</td><td className="py-1.5 px-2 font-black">قطة</td></tr>
-                  <tr><td className="py-1.5 px-2">صورة كلب 🐶</td><td className="py-1.5 px-2 font-black">كلب</td></tr>
-                  <tr><td className="py-1.5 px-2">صورة طائر 🐦</td><td className="py-1.5 px-2 font-black">طائر</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <SupervisedCatDogSvg />
 
-            <p className="text-[12.5px] text-[var(--text)] font-semibold">
-              الكمبيوتر يتعلم من الصور والإجابات، وبعد كده لو عرضنا عليه صورة جديدة يحاول يحدد نوع الحيوان.
+            <p className="text-[12px] text-[var(--text)] font-semibold">
+              الكمبيوتر عنده: <b>صورة + الإجابة الصحيحة المرتبطة بالصورة</b>. وبعد التدريب يتوقع لصور جديدة. <b>وليه اسمه خاضع للإشراف؟</b> لأننا أثناء التدريب بنوفر له الإجابات الصحيحة وكأننا بنشرف على عملية التعلم ونوجهها.
             </p>
           </div>
         </Place>
 
-        {/* Bottom Right: Label term + Visual */}
-        <Place x={670} y={260} w={560} h={430} at={3}>
-          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--safe)] h-full flex flex-col justify-between gap-3 shadow-md text-right font-sans" dir="rtl">
-            <SupervisedPetsSvg />
+        {/* Bottom Left: News Articles table + Label term */}
+        <Place x={645} y={276} w={585} h={412} at={3}>
+          <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--safe)] h-full flex flex-col justify-between gap-2 shadow-md text-right font-sans" dir="rtl">
+            <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-2.5">
+              <div className="font-black text-[var(--info)] text-[12.5px] mb-1">📰 مثال ثانٍ: تصنيف المقالات الإخبارية</div>
+              <table className="w-full text-[11.8px] border-collapse text-[var(--text)]">
+                <thead>
+                  <tr className="border-b border-[var(--border)] text-[var(--warn)]">
+                    <th className="py-1 px-2 text-right">المقال</th>
+                    <th className="py-1 px-2 text-right">الفئة الصحيحة</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border)] font-semibold">
+                  <tr><td className="py-1 px-2">خبر عن مباراة</td><td className="py-1 px-2 font-black">رياضة</td></tr>
+                  <tr><td className="py-1 px-2">خبر عن الانتخابات</td><td className="py-1 px-2 font-black">سياسة</td></tr>
+                  <tr><td className="py-1 px-2">خبر عن الأسعار</td><td className="py-1 px-2 font-black">اقتصاد</td></tr>
+                  <tr><td className="py-1 px-2">خبر عن بطولة</td><td className="py-1 px-2 font-black">رياضة</td></tr>
+                </tbody>
+              </table>
+            </div>
 
-            <div className="rounded-xl bg-[var(--safe-soft)] border-2 border-[var(--safe)] p-3.5">
-              <div className="font-black text-[var(--safe)] text-[14.5px] mb-1">🏷️ مصطلح مهم: الوسم (Label)</div>
-              <p className="text-[13px] text-[var(--text)] font-bold leading-relaxed">
-                <span className="text-[var(--safe)] font-black">التعريف <span className="text-[10px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+            <div className="rounded-xl bg-[var(--safe-soft)] border-2 border-[var(--safe)] p-3">
+              <div className="font-black text-[var(--safe)] text-[13.5px]">🏷️ مصطلح مهم: الوسم (Label)</div>
+              <p className="text-[12.2px] text-[var(--text)] font-bold mt-1">
+                <span className="text-[var(--safe)] font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
                 الإجابة الصحيحة المعروفة المرفقة بالبيانات.
               </p>
-              <p className="text-[12.5px] text-[var(--text)] mt-1.5 font-semibold">
-                <b>بمعنى أبسط:</b> يعني الإجابة اللي بنرفقها بالمثال علشان النموذج يتعلم منها.
-              </p>
+              <div className="text-[11.5px] text-[var(--text)] font-semibold mt-1">
+                مثال: صورة القطة ➔ «قطة» · صورة الكلب ➔ «كلب» · البريد المزعج ➔ «مزعجة».
+              </div>
             </div>
           </div>
         </Place>

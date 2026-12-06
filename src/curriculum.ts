@@ -122,6 +122,7 @@ export const CURRICULUM_G2: UnitEntry[] = [
     unit: 'الفصل السابع', title: 'مقدمة في التعلم الآلي',
     lessons: [
       { n: 1, title: 'أساسيات التعلم الآلي', en: 'Machine Learning Basics', icon: '🤖', board: 'g2u7l1', badge: 'جديد' },
+      { n: 2, title: 'الشبكات العصبية والتعلم العميق', en: 'Neural Networks & Deep Learning', icon: '🧠', board: 'g2u7l2', badge: 'جديد' },
     ],
   },
 ];

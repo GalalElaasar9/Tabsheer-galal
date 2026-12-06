@@ -17,6 +17,7 @@ import { u6l7 } from './u6l7';
 import { u6l9 } from './u6l9';
 import { u7l1 } from './u7l1';
 import { g2u7l1 } from './g2u7l1';
+import { g2u7l2 } from './g2u7l2';
 import { u7l2 } from './u7l2';
 import { u3rev } from './u3rev';
 import { u3qa } from './u3qa';
@@ -43,5 +44,6 @@ export const LESSONS: Record<string, LessonDef> = {
   u6l9,
   u7l1,
   g2u7l1,
+  g2u7l2,
   u7l2,
 };

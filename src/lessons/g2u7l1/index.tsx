@@ -5,6 +5,7 @@ import { OrderActivity, QuestionList, RevealCard, ScoredQuiz } from '../../kit/q
 import { APPLIED, CHECKS, ORDERS, QUIZ } from './data';
 import { intro, part1 } from './scenes1';
 import { part2 } from './scenes2';
+import { part3 } from './scenes3';
 import { SCRIPT, TAG } from './script';
 import { Tag } from '../../sketch/Sketch';
 
@@ -39,27 +40,31 @@ const order = (id: string, title: string, o: { steps: string[]; done: string }, 
 const lesson: LessonDef = {
   id: 'g2u7l1',
   title: 'أساسيات التعلم الآلي',
-  subtitle: 'مفهوم التعلم الآلي · البرمجة التقليدية vs التعلم الآلي · الأنواع الثلاثة · التصنيف والتجميع · التحيز والصندوق الأسود',
+  subtitle: 'البيانات والأنماط · البرمجة التقليدية vs التعلم الآلي · الأنواع الثلاثة · التجميع · التصنيف والسمة',
   sections: [
     {
-      title: '١ · مفهوم التعلم الآلي وأنواعه الثلاثة',
+      title: '١ · مفهوم التعلم الآلي والفرق عن البرمجة التقليدية',
       frames: [
         ...intro,
         part1[0], // intro-and-meaning
-        part1[1], // traditional-vs-ml
-        part1[2], // supervised-learning
-        part2[0], // unsupervised-and-reinforcement
-        check('check-types', 'تأكد من فهمك للفرق بين البرمجة التقليدية وأنواع التعلم الآلي', CHECKS.mlTypes),
+        part1[1], // definition-four-parts
+        part1[2], // traditional-vs-ml
+        part1[3], // three-types-and-supervised
+        check('check-types', 'تأكد من فهمك للتعلم الآلي وأنواعه الثلاثة', CHECKS.mlTypes),
       ],
     },
     {
-      title: '٢ · التصنيف والسمة والتجميع وحدود التعلم الآلي',
+      title: '٢ · غير الخاضع للإشراف والتجميع والمعزز والتصنيف والسمة',
       frames: [
-        part2[1], // classification-and-feature
-        part2[2], // clustering-and-compare
-        part2[3], // limits-and-summary
-        check('check-limits', 'تأكد من فهمك للتجميع وحدود التعلم الآلي', CHECKS.classificationAndLimits),
-        order('order-classification', 'رتّب خطوات بناء واستخدام نموذج التصنيف بمسؤولية', ORDERS.classificationSteps),
+        part2[0], // unsupervised-and-clustering
+        part2[1], // reinforcement-and-compare
+        part2[2], // classification-stages
+        part2[3], // feature-and-summary
+        part3[0], // clustering-detailed
+        part3[1], // limits-bias-blackbox-hitl
+        part3[2], // school-app-summary-link
+        check('check-classification', 'تأكد من فهمك للتجميع والسمات وحدود التعلم الآلي', CHECKS.classificationAndFeatures),
+        order('order-classification', 'رتّب خطوات التعلم الآلي والتصنيف من البيانات حتى التنبؤ', ORDERS.classificationSteps),
       ],
     },
     {
