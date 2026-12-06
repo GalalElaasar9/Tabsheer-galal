@@ -43,8 +43,9 @@ export const part3: FrameDef[] = [
                 <span className="font-black text-xs text-sky-400">1. التحويل الكمي (Min-Max Scaling)</span>
                 <span className="font-mono text-xs text-amber-300 font-bold" dir="ltr">X&apos; = (X - X_min) / (X_max - X_min)</span>
               </div>
-              <p className="text-[11px] text-[var(--text)] font-bold m-0">
-                يحوّل القيم لنطاق <span className="text-sky-300">من 0 إلى 1</span> (أصغر قيمة 160 ➔ 0، أكبر قيمة 180 ➔ 1).
+              <p className="text-[10.5px] text-sky-200 font-bold leading-relaxed m-0">
+                <span className="text-sky-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                تحويل البيانات إلى نطاق من 0 إلى 1 لوضع المتغيرات في نطاقات متقاربة عندما تحتاج الخوارزمية إلى ذلك (مثل: أصغر قيمة 160 ➔ 0، أكبر قيمة 180 ➔ 1).
               </p>
               <div className="p-2 rounded-lg bg-[var(--board-bg)] border border-sky-500/30 text-[11px] font-bold text-emerald-300">
                 مثال: القيم 10، 20، 30 — لتحويل 20: <span className="font-mono" dir="ltr">(20 - 10) / (30 - 10) = 10 / 20 = 0.5</span>
@@ -57,8 +58,9 @@ export const part3: FrameDef[] = [
                 <span className="font-black text-xs text-purple-400">2. التوحيد القياسي (Standardization)</span>
                 <span className="font-mono text-xs text-amber-300 font-bold" dir="ltr">Z = (X - μ) / σ</span>
               </div>
-              <p className="text-[11px] text-[var(--text)] font-bold m-0">
-                يحوّل القيم بحيث: <span className="text-purple-300">المتوسط (μ) = 0</span>، و<span className="text-purple-300">الانحراف المعياري (σ) = 1</span>.
+              <p className="text-[10.5px] text-purple-200 font-bold leading-relaxed m-0">
+                <span className="text-purple-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                تحويل البيانات إلى صيغة متوسطها 0 وانحرافها المعياري 1 للتعبير عن بُعد القيمة عن المتوسط بوحدات من الانحراف المعياري.
               </p>
               <div className="p-2 rounded-lg bg-[var(--board-bg)] border border-purple-500/30 text-[11px] font-bold text-amber-200">
                 مثال: المتوسط 70 والانحراف 10، طالب حصل على 80: <span className="font-mono" dir="ltr">Z = (80 - 70) / 10 = 1</span> (أعلى بانحراف واحد)
@@ -116,8 +118,12 @@ export const part3: FrameDef[] = [
                 <span className="font-black text-sm text-amber-400">🔄 مثال المبيعات اليومية (قبل وبعد Pivot):</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">Data Reshaping</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold mb-2">
-                إعادة التشكيل تعني تغيير بنية الجدول أو دمج الجداول أو تلخيصها بما يناسب سؤال التحليل. والتحويل المحوري (<b>Pivot</b>) يحوّل الصفوف الطويلة إلى صفوف وأعمدة منظمة:
+              <p className="text-[11px] text-amber-200 font-bold leading-relaxed mb-1.5 p-2 rounded-xl bg-amber-950/35 border border-amber-500/40">
+                <span className="text-amber-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                <b>إعادة تشكيل البيانات:</b> تغيير بنية الجدول أو دمج الجداول أو تلخيصها بما يناسب السؤال. <b>التحويل المحوري (Pivot):</b> تحويل البيانات بين شكل طويل وعريض وفق صفوف وأعمدة محددة.
+              </p>
+              <p className="text-[11px] text-[var(--text)] font-bold mb-1.5">
+                مثال: تحويل جدول المبيعات من صفوف طويلة إلى صفوف وأعمدة منظمة:
               </p>
               <div className="grid grid-cols-2 gap-3 text-xs font-bold text-center">
                 <div className="p-2.5 rounded-xl bg-[var(--board-bg)] border border-slate-600/50">
@@ -189,8 +195,12 @@ export const part3: FrameDef[] = [
           <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-emerald-500/50 h-full flex flex-col justify-between shadow-md text-right font-sans" dir="rtl">
             <div>
               <span className="font-black text-sm text-emerald-400 block mb-1">🔗 ثانياً: الربط (Join)</span>
-              <p className="text-xs text-[var(--text)] font-bold m-0 mb-2">
-                دمج بيانات من جداول متعددة باستخدام <span className="text-emerald-300">مفتاح أو شرط مشترك</span> (مثل <span className="text-amber-300">رقم الطالب</span> المشترك بين جدول البيانات وجدول الدرجات).
+              <p className="text-[11px] text-emerald-200 font-bold m-0 mb-1 p-1.5 rounded-lg bg-emerald-950/35 border border-emerald-500/35">
+                <span className="text-emerald-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                دمج بيانات من جداول متعددة باستخدام مفتاح أو شرط مطابق.
+              </p>
+              <p className="text-[11px] text-[var(--text)] font-bold m-0 mb-1.5">
+                مثال: ربط جدول بيانات الطلاب بجدول الدرجات عبر <span className="text-amber-300">رقم الطالب</span> المشترك.
               </p>
             </div>
             <div className="flex-1 flex items-center justify-center">
@@ -204,8 +214,12 @@ export const part3: FrameDef[] = [
           <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-purple-500/50 h-full flex flex-col justify-between shadow-md text-right font-sans" dir="rtl">
             <div>
               <span className="font-black text-sm text-purple-400 block mb-1">∑ ثالثاً: التجميع (Aggregation)</span>
-              <p className="text-xs text-[var(--text)] font-bold m-0 mb-2">
-                تلخيص البيانات وحساب قيم لكل مجموعة (مثال: مبيعات السبت 100 + الأحد 200 + الاثنين 150 + الثلاثاء 250 = <span className="text-purple-300 font-black">700</span>).
+              <p className="text-[11px] text-purple-200 font-bold m-0 mb-1 p-1.5 rounded-lg bg-purple-950/35 border border-purple-500/35">
+                <span className="text-purple-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                حساب المجاميع والمتوسطات وما إلى ذلك لكل مجموعة وتلخيصها.
+              </p>
+              <p className="text-[11px] text-[var(--text)] font-bold m-0 mb-1.5">
+                مثال: مبيعات السبت 100 + الأحد 200 + الاثنين 150 + الثلاثاء 250 = <span className="text-purple-300 font-black">700</span>.
               </p>
             </div>
             <div className="flex-1 flex items-center justify-center">

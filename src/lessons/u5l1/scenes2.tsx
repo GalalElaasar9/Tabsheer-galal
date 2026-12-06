@@ -45,8 +45,12 @@ export const part2: FrameDef[] = [
                   <span className="font-black text-sm text-sky-400">👥 أولاً: المجتمع الإحصائي (Population)</span>
                   <span className="text-[10px] text-[var(--muted)] font-mono">All Elements</span>
                 </div>
+                <p className="text-[11px] text-sky-200 font-bold leading-relaxed mb-1.5 p-2 rounded-xl bg-sky-950/35 border border-sky-500/35">
+                  <span className="text-sky-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                  جميع الأفراد أو العناصر التي نريد أن تنطبق عليها الدراسة.
+                </p>
                 <p className="text-xs text-[var(--text)] font-bold leading-relaxed m-0">
-                  هو <span className="text-sky-300">جميع الأفراد أو العناصر</span> اللي عايزين الدراسة تنطبق عليهم.
+                  يعني كل الفئة الكبيرة اللي بنبحث عنها (المجتمع كله).
                 </p>
               </div>
               <div className="p-2 rounded-xl bg-[var(--board-bg)] border border-sky-500/30 text-xs font-bold text-sky-200">
@@ -61,8 +65,12 @@ export const part2: FrameDef[] = [
                   <span className="font-black text-sm text-emerald-400">🎯 ثانياً: العينة (Sample)</span>
                   <span className="text-[10px] text-[var(--muted)] font-mono">Representative Subset</span>
                 </div>
+                <p className="text-[11px] text-emerald-200 font-bold leading-relaxed mb-1.5 p-2 rounded-xl bg-emerald-950/35 border border-emerald-500/35">
+                  <span className="text-emerald-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                  جزء من المجتمع الإحصائي ندرسه ونريد أن يمثله قدر الإمكان.
+                </p>
                 <p className="text-xs text-[var(--text)] font-bold leading-relaxed m-0">
-                  هي <span className="text-emerald-300">جزء من المجتمع الإحصائي</span> بنختاره وندرسه، علشان يمثل المجتمع كله قدر الإمكان.
+                  يعني مجموعة بنختارها من المجتمع علشان تعبر عنه، و«أخذ العينات» هو اختيار عينة من المجتمع الإحصائي.
                 </p>
               </div>
               <div className="p-2 rounded-xl bg-[var(--board-bg)] border border-emerald-500/30 text-xs font-bold text-emerald-200">
@@ -128,8 +136,12 @@ export const part2: FrameDef[] = [
                   <span className="font-black text-xs text-sky-400">1. المعاينة العشوائية البسيطة (Simple Random Sampling)</span>
                   <span className="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">اختيار من المجتمع كله</span>
                 </div>
+                <p className="text-[11px] text-sky-200 font-bold leading-relaxed mb-1 p-1.5 rounded-lg bg-sky-950/35 border border-sky-500/35">
+                  <span className="text-sky-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                  اختيار وحدات عشوائيًا من إطار المجتمع، بحيث تكون لكل وحدة فرصة معروفة ومتساوية في النموذج البسيط.
+                </p>
                 <p className="text-[11px] text-[var(--text)] font-bold leading-relaxed m-0">
-                  اختيار أفراد العينة عشوائياً من القائمة الكاملة للمجتمع الإحصائي، بحيث تكون لكل وحدة <span className="text-sky-300">فرصة معروفة ومتساوية</span> دون تفضيل أشخاص على غيرهم (مثل اختيار 10 طلاب من 100 بالقرعة).
+                  يعني بنختار عشوائيًا من الكل من غير تفضيل أحد على غيره (زي اختيار 10 طلاب من 100 بالقرعة).
                 </p>
               </div>
             </div>
@@ -141,8 +153,12 @@ export const part2: FrameDef[] = [
                   <span className="font-black text-xs text-emerald-400">2. المعاينة الطبقية (Stratified Sampling)</span>
                   <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">تقسيم ثم اختيار</span>
                 </div>
-                <p className="text-[11px] text-[var(--text)] font-bold leading-relaxed mb-1.5">
-                  1) نقسم المجتمع إلى <span className="text-emerald-300">طبقات</span> بناءً على صفة مهمة (الصف الدراسي · الفئة العمرية · الجنس · المنطقة الجغرافية)، 2) نختار عينة عشوائية من كل طبقة، 3) نجمع العينات معاً.
+                <p className="text-[11px] text-emerald-200 font-bold leading-relaxed mb-1 p-1.5 rounded-lg bg-emerald-950/35 border border-emerald-500/35">
+                  <span className="text-emerald-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                  تقسيم المجتمع إلى فئات مهمة لسؤال الدراسة، ثم اختيار عينة من كل فئة وفق تصميم محدد.
+                </p>
+                <p className="text-[11px] text-[var(--text)] font-bold leading-relaxed mb-1">
+                  بنقسم المجتمع لطبقات حسب صفة مهمة (الصف الدراسي · العمر · المنطقة)، ونختار عشوائيًا من كل طبقة ونجمعها.
                 </p>
                 <div className="text-[10.5px] text-amber-300 font-bold">
                   مثال: مدرسة بها 300 بالصف الأول + 250 بالثاني + 250 بالثالث ➔ نختار من كل صف!
@@ -203,8 +219,12 @@ export const part2: FrameDef[] = [
                 <span className="font-black text-sm text-rose-400">🚨 يعني إيه تحيز أخذ العينات؟</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">Sampling Bias</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-3">
-                هو <span className="text-rose-300">انحراف</span> بيحصل لما طريقة اختيار العينة تخلي بعض أفراد المجتمع عندهم فرصة أكبر أو أقل للظهور في العينة، وبالتالي العينة مش بتمثل المجتمع بشكل صحيح.
+              <p className="text-[11px] text-rose-200 font-bold leading-relaxed mb-2 p-2 rounded-xl bg-rose-950/35 border border-rose-500/40">
+                <span className="text-rose-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                انحراف يحدث عندما تجعل طريقة اختيار العينة بعض أفراد المجتمع أكثر أو أقل احتمالًا للتمثيل، فتكون النتائج أقل تمثيلًا للمجتمع وقد يصبح تعميمها غير موثوق.
+              </p>
+              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-2.5">
+                يعني طريقة الاختيار خلت العينة مش بتمثل المجتمع بشكل عادل (مثل: تحيز الاختيار الذاتي عند استجابة من يرغبون فقط، أو تحيز الوقت/الموقع لقصر الاستطلاع على فئات معينة).
               </p>
 
               <div className="p-3 rounded-xl bg-[var(--board-bg)] border border-amber-500/40 space-y-1.5 text-xs font-bold">
@@ -234,7 +254,7 @@ export const part2: FrameDef[] = [
               </div>
               <div className="p-2.5 rounded-xl bg-purple-950/30 border border-purple-500/40">
                 <span className="text-purple-300 font-black block mb-0.5">• تحيز الاستجابة (Response Bias):</span>
-                <span className="text-[var(--text)]">المشكلة في طريقة إجابة المشاركين (ليست كل إجابة غير صحيحة تعني أن اختيار العينة كان متحيزاً).</span>
+                <span className="text-[var(--text)]">تحيز ناتج عن اختيار المستجيبين إجابات تبدو مرغوبة بدلًا من استجابة دقيقة (المشكلة هنا في طريقة إجابة المشاركين لا في اختيار العينة).</span>
               </div>
             </div>
           </div>

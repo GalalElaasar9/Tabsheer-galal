@@ -124,8 +124,9 @@ export const part1: FrameDef[] = [
                 <span className="font-black text-sm text-emerald-400">📌 يعني إيه الاستدلال الإحصائي؟</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">Statistical Inference</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-2">
-                هو <span className="text-emerald-300">استخدام بيانات عينة</span> لتقدير خصائص المجتمع أو اختبار ادعاءات عنه، مع <span className="text-amber-300">مراعاة عدم اليقين</span> وشروط تصميم الدراسة.
+              <p className="text-[11px] text-emerald-200 font-bold leading-relaxed mb-1.5 p-2 rounded-xl bg-emerald-950/35 border border-emerald-500/40">
+                <span className="text-emerald-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                استخدام بيانات عينة لتقدير خصائص المجتمع أو اختبار ادعاءات عنه، مع مراعاة عدم اليقين وشروط تصميم الدراسة.
               </p>
             </div>
             <div className="p-2.5 rounded-xl bg-[var(--board-bg)] border border-sky-500/30 text-xs font-bold text-[var(--text)]">
@@ -221,8 +222,8 @@ export const part1: FrameDef[] = [
                 <span className="font-black text-xs text-sky-400">📌 التقدير النقطي (Point Estimation): قيمة واحدة</span>
                 <span className="font-mono text-xs text-emerald-300 font-bold" dir="ltr">(70+80+90+80+80)/5 = 80</span>
               </div>
-              <p className="text-[11px] text-[var(--text)] font-bold m-0">
-                نستخدم القيمة <span className="text-sky-300">80</span> كتقدير نقطي لمتوسط طلاب المدرسة. <span className="text-emerald-300">مميزاته:</span> سهل الفهم والمقارنة، لكن <span className="text-rose-300">مشكلته:</span> لا يُظهر مدى عدم اليقين (قد يكون الحقيقي 78 أو 82).
+              <p className="text-[11px] text-[var(--text)] font-bold m-0 leading-relaxed">
+                <span className="text-sky-300 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>تقدير خاصية للمجتمع بقيمة واحدة تُحسب من العينة. (مثال: القيمة <span className="text-sky-300">80</span>). <span className="text-emerald-300">مميزاته:</span> سهل الفهم والمقارنة، لكن <span className="text-rose-300">مشكلته:</span> لا يُظهر مدى عدم اليقين.
               </p>
             </div>
 
@@ -231,8 +232,8 @@ export const part1: FrameDef[] = [
                 <span className="font-black text-xs text-emerald-400">↔️ التقدير الفاصل (Interval Estimation): مدى من القيم</span>
                 <span className="font-mono text-xs text-emerald-300 font-bold">78 ➔ 82</span>
               </div>
-              <p className="text-[11px] text-[var(--text)] font-bold m-0">
-                تقدير خاصية المجتمع على شكل <span className="text-emerald-300">مدى من القيم</span> بدلاً من قيمة واحدة (متوسط الدرجات المتوقع يقع بين <b>78 و 82</b>). لذلك هو أفضل في إظهار مدى عدم اليقين!
+              <p className="text-[11px] text-[var(--text)] font-bold m-0 leading-relaxed">
+                <span className="text-emerald-300 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>تقدير أن خصائص المجتمع تقع ضمن مدى معين (فاصل)، مثل أن يقع متوسط الدرجات بين <b>78 و 82</b>. لذلك هو أفضل في إظهار مدى عدم اليقين!
               </p>
             </div>
           </div>

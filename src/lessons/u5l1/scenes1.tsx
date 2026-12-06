@@ -224,8 +224,12 @@ export const part1: FrameDef[] = [
                 <span className="font-black text-sm text-emerald-400">🧭 جمع البيانات (Data Collection)</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">Stage 1</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-2">
-                هي <span className="text-emerald-300">المرحلة الأولى</span> في تحليل البيانات؛ بنخطط فيها إيه البيانات اللي محتاجين نجمعها، وهنجمعها إزاي، علشان نجاوب عن سؤال محدد.
+              <p className="text-[11px] text-emerald-200 font-bold leading-relaxed mb-1.5 p-2 rounded-xl bg-emerald-950/35 border border-emerald-500/40">
+                <span className="text-emerald-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                التخطيط لما سيُجمع وكيف، بما يتماشى مع غرض التحليل.
+              </p>
+              <p className="text-[11px] text-[var(--text)] font-bold leading-relaxed mb-2">
+                يعني دي <span className="text-emerald-300">المرحلة الأولى</span> في تحليل البيانات؛ بنخطط فيها إيه البيانات اللي محتاجين نجمعها، وهنجمعها إزاي، علشان نجاوب عن سؤال محدد.
               </p>
             </div>
 
@@ -278,9 +282,10 @@ export const part1: FrameDef[] = [
             <div className="flex items-center gap-3">
               <span className="text-2xl">✍️</span>
               <div>
-                <span className="font-black text-xs text-emerald-400 block mb-0.5">تعريف البيانات الأولية (Primary Data):</span>
-                <p className="text-xs text-[var(--text)] font-bold m-0">
-                  هي بيانات <span className="text-emerald-300">بيجمعها الباحث أو الفريق مباشرةً</span> علشان يستخدمها في الدراسة الحالية ولغرض محدد (أنا اللي بجمع البيانات بنفسي علشان أجاوب عن سؤالي).
+                <span className="font-black text-xs text-emerald-400 block mb-0.5">البيانات الأولية (Primary Data) <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>:</span>
+                <p className="text-xs text-[var(--text)] font-bold m-0 leading-relaxed">
+                  <span className="text-emerald-300">بيانات يجمعها الباحث أو الفريق مباشرة لغرض الدراسة أو التحليل الحالي، مثل بيانات الاستبيانات والمقابلات والملاحظات والتجارب.</span>
+                  {' '}— يعني أنا اللي بجمع البيانات بنفسي علشان أجاوب عن سؤالي.
                 </p>
               </div>
             </div>
@@ -366,9 +371,10 @@ export const part1: FrameDef[] = [
             <div className="flex items-center gap-3">
               <span className="text-2xl">📂</span>
               <div>
-                <span className="font-black text-xs text-purple-400 block mb-0.5">تعريف البيانات الثانوية (Secondary Data):</span>
-                <p className="text-xs text-[var(--text)] font-bold m-0">
-                  هي بيانات <span className="text-purple-300">تم جمعها بالفعل في وقت سابق</span>، ثم نعيد استخدامها لغرض جديد (البيانات موجودة من قبل، ومش محتاج أجمعها من البداية).
+                <span className="font-black text-xs text-purple-400 block mb-0.5">البيانات الثانوية (Secondary Data) <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>:</span>
+                <p className="text-xs text-[var(--text)] font-bold m-0 leading-relaxed">
+                  <span className="text-purple-300">بيانات موجودة مسبقًا، جُمعت لغرض سابق ثم يعاد استخدامها، سواء جمعها آخرون أو الباحث نفسه سابقًا.</span>
+                  {' '}— يعني البيانات موجودة من قبل، ومش محتاج أجمعها من البداية.
                 </p>
               </div>
             </div>

@@ -125,18 +125,19 @@ export const part1: FrameDef[] = [
                 <span className="font-black text-sm text-amber-400">📈 يعني إيه تحليل الانحدار (Regression Analysis)؟</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">Predictive Model</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-2.5">
-                طريقة لبناء <span className="text-amber-300">نموذج رياضي</span> يصف العلاقة المقدرة بين <span className="text-emerald-300">متغير استجابة</span> ومتغير أو أكثر من <span className="text-sky-300">المتغيرات التفسيرية</span>.
+              <p className="text-[11px] text-amber-200 font-bold leading-relaxed mb-2 p-2 rounded-xl bg-amber-950/35 border border-amber-500/40">
+                <span className="text-amber-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                طريقة لبناء نموذج رياضي يصف العلاقة المقدرة بين متغير استجابة ومتغير أو أكثر من المتغيرات التفسيرية.
               </p>
 
               <div className="space-y-2 text-xs font-bold">
                 <div className="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/40">
                   <span className="text-emerald-400 font-black block mb-0.5">أولاً: متغير الاستجابة (Response Variable)</span>
-                  <span className="text-[var(--text)]">المتغير الذي نحاول تفسيره أو التنبؤ بقيمته (مثال: مبيعات الآيس كريم).</span>
+                  <span className="text-[var(--text)]">المتغير الذي يحاول النموذج تفسيره أو التنبؤ بقيمته (النتيجة / التابع — مثال: مبيعات الآيس كريم).</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-sky-950/30 border border-sky-500/40">
                   <span className="text-sky-400 font-black block mb-0.5">ثانياً: المتغير التفسيري (Explanatory Variable)</span>
-                  <span className="text-[var(--text)]">المتغير الذي نستخدمه للمساعدة في تفسير أو توقع متغير الاستجابة (مثال: درجة الحرارة).</span>
+                  <span className="text-[var(--text)]">متغير نستخدمه للمساعدة على التفسير أو التنبؤ، ولا يمثل سببًا مثبتًا بمجرد دخوله النموذج (مثال: درجة الحرارة).</span>
                 </div>
               </div>
             </div>
@@ -193,7 +194,7 @@ export const part1: FrameDef[] = [
                 <span className="font-mono text-xs text-amber-300 font-bold" dir="ltr">y = ax + b</span>
               </div>
               <p className="text-[11px] text-[var(--text)] font-bold m-0">
-                متغير تفسيري واحد فقط (<span className="font-mono">x</span> = الحرارة، <span className="font-mono">y</span> = المبيعات، <span className="font-mono">a</span> = الميل، <span className="font-mono">b</span> = نقطة التقاطع).
+                <span className="text-sky-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>نمذجة متغير الاستجابة باستخدام متغير تفسيري واحد وفق خط <span className="font-mono">y = ax + b</span> (<span className="font-mono">a</span> = المعامل/الميل، <span className="font-mono">b</span> = نقطة التقاطع الثابتة).
               </p>
               <div className="text-[11px] text-emerald-300 font-bold">
                 مثال: <span className="font-mono" dir="ltr">y = 5x + 10</span> عند <span className="font-mono" dir="ltr">x = 20</span> ➔ <span className="font-mono">y = 110</span>. (الميل 5 = تزيد المبيعات 5 وحدات لكل زيادة درجة واحدة).
@@ -207,7 +208,7 @@ export const part1: FrameDef[] = [
                 <span className="font-mono text-xs text-amber-300 font-bold" dir="ltr">y = a₁x₁ + a₂x₂ + b</span>
               </div>
               <p className="text-[11px] text-[var(--text)] font-bold m-0">
-                نمذجة متغير الاستجابة باستخدام <span className="text-purple-300">متغيرين تفسيريين أو أكثر</span> (مثل: درجة الحرارة + عدد الزبائن + اليوم من الأسبوع + العروض والخصومات).
+                <span className="text-purple-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>نمذجة متغير الاستجابة باستخدام عدة متغيرات تفسيرية (مثل: درجة الحرارة + عدد الزبائن + اليوم من الأسبوع + العروض والخصومات).
               </p>
               <div className="text-[11px] text-amber-200 font-bold">
                 يعبّر عن علاقات أكثر تعقيداً مقارنة بالانحدار البسيط الأسهل في التفسير.
@@ -269,12 +270,12 @@ export const part1: FrameDef[] = [
               <div className="space-y-3 text-xs font-bold">
                 <div className="p-3 rounded-xl bg-[var(--board-bg)] border border-sky-500/40">
                   <span className="text-sky-400 font-black block mb-1">1. طريقة المربعات الصغرى (Least Squares):</span>
-                  <span className="text-[var(--text)]">طريقة لتقدير معاملات خط الانحدار بحيث تقلل <span className="text-amber-300">مجموع مربعات المتبقيات</span> إلى أقل ما يمكن.</span>
+                  <span className="text-[var(--text)]">طريقة لتقدير معاملات خط الانحدار بحيث تصغّر <span className="text-amber-300">مجموع مربعات المتبقيات</span> إلى أقل ما يمكن.</span>
                 </div>
 
                 <div className="p-3 rounded-xl bg-[var(--board-bg)] border border-amber-500/40">
                   <span className="text-amber-400 font-black block mb-1">2. يعني إيه المتبقي (Residual)؟</span>
-                  <span className="text-[var(--text)]">هو الفرق بين <span className="text-rose-300">القيمة الفعلية</span> و<span className="text-sky-300">القيمة المتوقعة</span>:</span>
+                  <span className="text-[var(--text)]"><span className="text-amber-300 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>الفرق بين القيمة الفعلية والقيمة المتوقعة:</span>
                   <div className="mt-1.5 font-mono text-emerald-300 text-center bg-black/30 p-1.5 rounded-lg" dir="ltr">
                     110 (الفعلية) - 100 (المتوقعة) = 10
                   </div>

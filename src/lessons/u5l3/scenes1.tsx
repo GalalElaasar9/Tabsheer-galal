@@ -143,8 +143,12 @@ export const part1: FrameDef[] = [
                 <span className="font-black text-sm text-emerald-400">📌 يعني إيه بيانات مفتوحة (Open Data)؟</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">License &amp; Reuse</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-3">
-                هي <span className="text-emerald-300">بيانات متاحة للعموم</span>، بشروط أو تراخيص تسمح بـ <span className="text-sky-300">الوصول إليها وإعادة استخدامها وإعادة توزيعها</span>.
+              <p className="text-[11px] text-emerald-200 font-bold leading-relaxed mb-2 p-2 rounded-xl bg-emerald-950/35 border border-emerald-500/40">
+                <span className="text-emerald-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                بيانات متاحة للعموم ليستخدمها أي شخص، ويتطلب الانفتاح ترخيصًا أو شروطًا واضحة تسمح بالوصول وإعادة الاستخدام وإعادة التوزيع.
+              </p>
+              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-2.5">
+                يعني بيانات منشورة للجميع بشروط واضحة تتيح استخدامها وإعادة توزيعها، مش مجرد ملف مجاني وخلاص.
               </p>
 
               <span className="text-xs font-black text-amber-400 block mb-1.5">🏛️ مثال: جهة حكومية تنشر بيانات عن:</span>

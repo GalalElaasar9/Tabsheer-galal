@@ -203,8 +203,12 @@ export const part1: FrameDef[] = [
                   <span className="font-black text-sm text-emerald-400">🧹 أولاً: تنظيف البيانات (Data Cleaning)</span>
                   <span className="text-[10px] text-[var(--muted)] font-mono">Stage 2</span>
                 </div>
-                <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-2">
-                  هو <span className="text-emerald-300">اكتشاف المشكلات</span> الموجودة في البيانات وتصحيحها أو التعامل معها بطريقة مناسبة، مثل:
+                <p className="text-[11px] text-emerald-200 font-bold leading-relaxed mb-1.5 p-2 rounded-xl bg-emerald-950/35 border border-emerald-500/40">
+                  <span className="text-emerald-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                  اكتشاف مشكلات البيانات المجمعة وتصحيحها أو التعامل معها بطريقة مناسبة (إصلاح القيم المفقودة والقيم الشاذة والتكرارات).
+                </p>
+                <p className="text-[11px] text-[var(--text)] font-bold leading-relaxed mb-1.5">
+                  يعني نراجع البيانات ونعالج أي مشاكل فيها قبل التحليل:
                 </p>
               </div>
               <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-black text-emerald-200">
@@ -221,8 +225,12 @@ export const part1: FrameDef[] = [
                   <span className="font-black text-sm text-amber-400">🔄 ثانياً: تحويل البيانات (Data Transformation)</span>
                   <span className="text-[10px] text-[var(--muted)] font-mono">Stage 3</span>
                 </div>
-                <p className="text-xs text-[var(--text)] font-bold leading-relaxed m-0">
-                  هو <span className="text-amber-300">تعديل صيغ البيانات أو أنواعها أو مقاييسها أو بنيتها</span> علشان تناسب السؤال وطريقة التحليل (عندي بيانات، لكن محتاج أجهز شكلها قبل ما أستخدمها).
+                <p className="text-[11px] text-amber-200 font-bold leading-relaxed mb-1.5 p-2 rounded-xl bg-amber-950/35 border border-amber-500/40">
+                  <span className="text-amber-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                  تعديل الصيغ أو البنية لتناسب السؤال وطريقة التحليل (إعادة تشكيل وضبط مقياس البيانات لتناسب الغرض).
+                </p>
+                <p className="text-[11px] text-[var(--text)] font-bold leading-relaxed m-0">
+                  يعني عندي بيانات، لكن محتاج أجهز صيغها أو أنواعها أو مقاييسها قبل ما أبدأ التحليل.
                 </p>
               </div>
               <div className="p-1.5 rounded-lg bg-amber-950/35 border border-amber-500/30 text-xs font-black text-amber-300 text-center">

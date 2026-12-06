@@ -37,8 +37,12 @@ export const part2: FrameDef[] = [
                 <span className="font-black text-sm text-amber-400">🔌 واجهة برمجة التطبيقات (API)</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">Application Programming Interface</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-2.5">
-                هي <span className="text-amber-300">مجموعة من القواعد</span> التي تسمح لبرنامج بطلب بيانات أو وظائف من برنامج أو خدمة أخرى (تعمل كوسيط منظم).
+              <p className="text-[11px] text-amber-200 font-bold leading-relaxed mb-1.5 p-2 rounded-xl bg-amber-950/35 border border-amber-500/40">
+                <span className="text-amber-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                مجموعة قواعد تتيح لبرنامج أن يطلب بيانات أو وظائف من برنامج أو خدمة أخرى.
+              </p>
+              <p className="text-[11px] text-[var(--text)] font-bold leading-relaxed mb-2">
+                يعني بتشتغل كوسيط منظم بين البرامج، زي النادل في المطعم:
               </p>
 
               <div className="space-y-1 text-xs font-bold text-center">
@@ -121,7 +125,7 @@ export const part2: FrameDef[] = [
               },
               {
                 t: 'ثانياً: نقطة النهاية (Endpoint)',
-                d: 'عنوان أو مسار محدد داخل الـ API يستقبل نوعاً معيناً من الطلبات، مثل: https://api.example.com/weather (مثال افتراضي للتوضيح).',
+                d: 'عنوان أو مسار محدد في API يستقبل نوعًا معينًا من الطلبات (عنوان URL الذي يُرسل إليه الطلب)، مثل: https://api.example.com/weather.',
                 c: 'border-amber-500/50 text-amber-400',
               },
               {
@@ -191,8 +195,12 @@ export const part2: FrameDef[] = [
                 <span className="font-black text-sm text-cyan-400">📦 تعريف JSON</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">JavaScript Object Notation</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-3">
-                صيغة شائعة لتمثيل البيانات المهيكلة بطريقة منظمة في صورة <span className="text-cyan-300">أزواج من الاسم والقيمة</span>، ويمكن أن تستخدم كائنات ومصفوفات.
+              <p className="text-[11px] text-cyan-200 font-bold leading-relaxed mb-2 p-2 rounded-xl bg-cyan-950/35 border border-cyan-500/40">
+                <span className="text-cyan-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                صيغة نصية شائعة لتمثيل البيانات المهيكلة باستخدام كائنات ومصفوفات وقيم مختلفة (بيانات الاسم/القيمة).
+              </p>
+              <p className="text-[11px] text-[var(--text)] font-bold leading-relaxed mb-2">
+                يعني طريقة منظمة بنكتب بيها البيانات في أزواج من الاسم والقيمة علشان البرنامج يقرأها بسهولة:
               </p>
 
               <div className="space-y-1.5 text-xs font-bold">
@@ -264,8 +272,9 @@ export const part2: FrameDef[] = [
                 <span className="font-black text-xs text-amber-400">📜 الترخيص (License)</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">Permissions &amp; Rules</span>
               </div>
-              <p className="text-[11px] text-[var(--text)] font-bold m-0">
-                مجموعة شروط بتحدد <span className="text-emerald-300">إيه المسموح</span> و<span className="text-rose-300">إيه غير المسموح</span> عند استخدام البيانات (حتى لو مجانية ومتاحة وعبر API!).
+              <p className="text-[10.5px] text-amber-200 font-bold m-0 leading-relaxed">
+                <span className="text-amber-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                القواعد المحددة لكل مجموعة بيانات التي تحدد ما يُسمح به عند الوصول إليها وإعادة استخدامها وإعادة توزيعها (حتى لو كانت مجانية وعبر API).
               </p>
               <div className="text-[11px] text-amber-200 font-bold">
                 مثال: جهة سمحت بإعادة الاستخدام لكن طلبت الإشارة إليها كمصدر ➔ لازم نذكر المصدر!
@@ -274,9 +283,13 @@ export const part2: FrameDef[] = [
 
             <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border-2 border-sky-500/50 flex flex-col justify-between shadow-md">
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-1">
-                <span className="font-black text-xs text-sky-400">🔖 الإشارة إلى المصدر (Attribution) — ليه مهمة؟</span>
+                <span className="font-black text-xs text-sky-400">🔖 الإشارة إلى المصدر (الإسناد / Attribution)</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">3 Reasons</span>
               </div>
+              <p className="text-[10.5px] text-sky-200 font-bold m-0 leading-snug">
+                <span className="text-sky-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                توضيح مصدر البيانات وذكر معلوماته بالطريقة المطلوبة (الجهة الناشرة، اسم مجموعة البيانات، الإصدار أو تاريخ التحديث/الحصول، ورابط المصدر URL).
+              </p>
               <div className="space-y-1 text-[11px] font-bold text-[var(--text)]">
                 <div>1. احترام حقوق الجهة الناشرة وشروط الترخيص.</div>
                 <div>2. مساعدة الآخرين على الوصول للبيانات الأصلية.</div>

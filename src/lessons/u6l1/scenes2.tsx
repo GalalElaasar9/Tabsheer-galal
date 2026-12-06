@@ -37,8 +37,12 @@ export const part2: FrameDef[] = [
                 <span className="font-black text-sm text-purple-400">📌 فترة الثقة ومستوى الثقة</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">Confidence Interval &amp; Level</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-2.5">
-                <span className="text-purple-300">فترة الثقة:</span> الفترة أو المدى اللي بنبنيه من العينة لتقدير قيمة مجهولة في المجتمع (مثل: من <span className="font-mono text-emerald-300">78</span> إلى <span className="font-mono text-emerald-300">82</span> بمستوى ثقة <span className="font-mono text-amber-300">95%</span>).
+              <p className="text-[11px] text-purple-200 font-bold leading-relaxed mb-2 p-2 rounded-xl bg-purple-950/35 border border-purple-500/40">
+                <span className="text-purple-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                يُسمى الفاصل <b>فترة ثقة</b>، ويصف <b>مستوى الثقة</b> أداء طريقة بناء الفترات عند تكرار أخذ العينات، لا احتمالًا لاحقًا لاحتواء فترة بعينها.
+              </p>
+              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-2">
+                مثال: مدى من <span className="font-mono text-emerald-300">78</span> إلى <span className="font-mono text-emerald-300">82</span> بمستوى ثقة <span className="font-mono text-amber-300">95%</span>.
               </p>
 
               <div className="p-3 rounded-xl bg-[var(--board-bg)] border border-sky-500/40 space-y-1.5 text-xs font-bold">
@@ -108,18 +112,19 @@ export const part2: FrameDef[] = [
                 <span className="font-black text-sm text-indigo-400">⚖️ يعني إيه اختبار الفرضيات؟</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">Hypothesis Testing</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-2.5">
-                إجراء يستخدم البيانات <span className="text-indigo-300">لتقييم الدليل ضد فرضية العدم</span>، ولا يثبت صحة فرضية أو خطأها بشكل يقيني.
+              <p className="text-[11px] text-indigo-200 font-bold leading-relaxed mb-2 p-2 rounded-xl bg-indigo-950/35 border border-indigo-500/40">
+                <span className="text-indigo-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                إجراء يستخدم البيانات لتقييم الدليل ضد فرضية العدم، ولا يثبت صحة فرضية أو خطأها يقينًا.
               </p>
 
               <div className="space-y-2 text-xs font-bold">
                 <div className="p-2.5 rounded-xl bg-[var(--board-bg)] border border-sky-500/40">
                   <span className="text-sky-400 font-black block mb-0.5">أولاً: فرضية العدم (H0 — Null Hypothesis)</span>
-                  <span className="text-[var(--text)]">الفرضية التي نبدأ منها (لا يوجد فرق / لا توجد علاقة / لا يوجد تأثير). مثال: لا يوجد فرق في متوسط الدرجات بين طريقتي التدريس.</span>
+                  <span className="text-[var(--text)]">فرضية تُستخدم كنقطة بداية للاختبار مثل «لا فرق» أو «لا علاقة». مثال: لا يوجد فرق في متوسط الدرجات بين طريقتي التدريس.</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/40">
                   <span className="text-emerald-400 font-black block mb-0.5">ثانياً: الفرضية البديلة (H1 — Alternative Hypothesis)</span>
-                  <span className="text-[var(--text)]">تعبر عن الفرق أو العلاقة التي نهتم باكتشافها. مثال: طريقة التدريس الجديدة تحقق متوسط درجات أعلى من القديمة.</span>
+                  <span className="text-[var(--text)]">فرضية تصف نوع الفرق أو العلاقة التي يهتم بها السؤال، وتُتبنّى إذا رُفضت H0. مثال: طريقة التدريس الجديدة تحقق متوسط درجات أعلى من القديمة.</span>
                 </div>
               </div>
             </div>

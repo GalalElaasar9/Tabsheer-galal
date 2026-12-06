@@ -44,7 +44,7 @@ export const part3: FrameDef[] = [
                 <span className="font-mono text-xs text-amber-300 font-bold">مثال: P = 0.02 (2%)</span>
               </div>
               <p className="text-[11px] text-[var(--text)] font-bold m-0 leading-relaxed">
-                احتمال الحصول على نتيجة مساوية في التطرف للنتيجة المرصودة أو أشد منها، <span className="text-sky-300">بافتراض صحة فرضية العدم</span> ووفق نموذج الاختبار. كلما صغرت <span className="font-mono">P-value</span> كانت النتيجة أقل توافقاً مع فرضية العدم.
+                <span className="text-sky-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>احتمال الحصول على نتيجة مساوية في التطرف للنتيجة المرصودة أو أشد منها، بافتراض صحة H0 وبحسب نموذج الاختبار. كلما صغرت <span className="font-mono">P-value</span> كانت النتيجة أقل توافقاً مع فرضية العدم.
               </p>
               <div className="text-[10.5px] text-rose-300 font-bold">
                 ⚠️ P-value ليست احتمال أن فرضية العدم نفسها صحيحة أو خاطئة!
@@ -58,7 +58,7 @@ export const part3: FrameDef[] = [
                 <span className="font-mono text-xs text-emerald-300 font-bold">الشائع: 0.05 أو 0.01</span>
               </div>
               <p className="text-[11px] text-[var(--text)] font-bold m-0 leading-relaxed">
-                قيمة حدية يحددها الباحث <span className="text-emerald-300">مسبقاً قبل رؤية نتيجة الاختبار</span> لاتخاذ القرار. مثال: <span className="font-mono" dir="ltr">α = 0.05</span> و <span className="font-mono" dir="ltr">P = 0.02</span> ➔ لأن <span className="font-mono text-emerald-300" dir="ltr">0.02 &lt; 0.05</span> نرفض فرضية العدم!
+                <span className="text-emerald-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>القيمة الحدية التي يحددها الباحث مسبقًا لقرار رفض H0، وترتبط باحتمال خطأ النوع الأول ضمن شروط الاختبار. مثال: <span className="font-mono" dir="ltr">α = 0.05</span> و <span className="font-mono" dir="ltr">P = 0.02</span> ➔ لأن <span className="font-mono text-emerald-300" dir="ltr">0.02 &lt; 0.05</span> نرفض H0!
               </p>
             </div>
           </div>
@@ -116,7 +116,7 @@ export const part3: FrameDef[] = [
                 <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">اكتشاف تأثير غير موجود</span>
               </div>
               <p className="text-[11px] text-[var(--text)] font-bold m-0 leading-relaxed">
-                هو أن <span className="text-rose-300">نرفض فرضية العدم رغم أنها صحيحة في الحقيقة</span> (مثل: الاختبار قال إن طريقة التدريس الجديدة تحسّن الدرجات بينما في الحقيقة لا يوجد تحسن، أو إنذار حريق أعلن حريقاً غير موجود).
+                <span className="text-rose-300 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>رفض فرضية العدم بينما تكون في الواقع صحيحة. (مثال: الاختبار قال إن طريقة التدريس الجديدة تحسّن الدرجات بينما في الحقيقة لا يوجد تحسن، أو إنذار حريق أعلن حريقاً غير موجود).
               </p>
             </div>
 
@@ -126,7 +126,7 @@ export const part3: FrameDef[] = [
                 <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">عدم اكتشاف تأثير موجود</span>
               </div>
               <p className="text-[11px] text-[var(--text)] font-bold m-0 leading-relaxed">
-                هو أن <span className="text-amber-300">لا نرفض فرضية العدم رغم أنها خاطئة في الحقيقة</span> (مثل: الطريقة الجديدة تحسّن الدرجات فعلاً، لكن الاختبار لم يقدم دليلاً كافياً، أو حصل حريق ولم يكتشفه الجهاز).
+                <span className="text-amber-300 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>عدم رفض فرضية العدم بينما تكون في الواقع خاطئة. (مثال: الطريقة الجديدة تحسّن الدرجات فعلاً، لكن الاختبار لم يقدم دليلاً كافياً، أو حصل حريق ولم يكتشفه الجهاز).
               </p>
             </div>
           </div>
@@ -184,15 +184,15 @@ export const part3: FrameDef[] = [
             <div className="p-4 rounded-2xl bg-[var(--surface-2)] border-2 border-emerald-500/50 flex flex-col justify-between shadow-md">
               <span className="font-black text-sm text-emerald-400 block">🧪 إزاي أختار الاختبار الإحصائي؟</span>
               <div className="space-y-1.5 text-xs font-bold text-[var(--text)]">
-                <div>• <span className="text-sky-300">مقارنة متوسطات:</span> اختبار <span className="font-mono">t-test</span> في الحالة المناسبة.</div>
-                <div>• <span className="text-purple-300">فحص علاقة بين متغيرين فئويين:</span> اختبار <span className="font-mono">Chi-square</span> (مثل الصف الدراسي والأنشطة المفضلة).</div>
+                <div>• <span className="text-sky-300">اختبار t (t-test):</span> عائلة اختبارات لمقارنة المتوسطات في حالات محددة (مثل مقارنة متوسط مجموعتين).</div>
+                <div>• <span className="text-purple-300">اختبار مربع كاي (Chi-square):</span> اختبار كاي-تربيع للاستقلال لفحص وجود ارتباط بين متغيرين فئويين في جدول تقاطعي.</div>
               </div>
             </div>
 
             <div className="p-4 rounded-2xl bg-rose-950/25 border-2 border-rose-500/60 flex flex-col justify-between shadow-md">
-              <span className="font-black text-sm text-rose-400 block">🚨 قاعدة مهمة: الدلالة الإحصائية ≠ الأهمية العملية!</span>
-              <p className="text-xs text-[var(--text)] font-bold m-0 leading-relaxed">
-                متجر جرب لوناً جديداً لزر الشراء فزاد الضغط بمقدار <span className="text-amber-300">0.05 نقطة مئوية</span> بدلالة إحصائية؛ لكن التأثير صغير جداً وتكلفة التغيير قد تفوق الفائدة! الدلالة الإحصائية لا تلغي عدم اليقين.
+              <span className="font-black text-sm text-rose-400 block">🚨 ذو دلالة إحصائية ≠ مهم عمليًا!</span>
+              <p className="text-[11px] text-[var(--text)] font-bold m-0 leading-relaxed">
+                <span className="text-amber-300 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>ذو دلالة إحصائية يعني أن القيمة الاحتمالية أقل من القيمة الحدية؛ بينما مهم عمليًا يعني أنه كبير بما يكفي ليكون له أثر في الواقع. (مثال: زيادة الضغط 0.05 نقطة مئوية بدلالة إحصائية لا تساوي التكلفة عمليًا).
               </p>
             </div>
           </div>

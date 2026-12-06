@@ -39,7 +39,7 @@ export const part2: FrameDef[] = [
                 <span className="font-mono text-xs text-emerald-300 font-bold">مثال: R² = 0.80 (80%)</span>
               </div>
               <p className="text-[11px] text-[var(--text)] font-bold m-0">
-                يوضح قدرة النموذج على تفسير التباين (بين 0 و 1). <span className="text-rose-300">تنبيه:</span> حتى لو <span className="font-mono">R² = 0.95</span> لا يعني أنه ممتاز بالتأكيد دون فحص الأخطاء وصلاحية النموذج!
+                <span className="text-emerald-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>مؤشر يوضح مقدار التباين الذي يفسره النموذج مقارنة بنموذج مرجعي، ويُعرض عادةً بين 0 و1. <span className="text-rose-300">تنبيه:</span> حتى <span className="font-mono">R² = 0.95</span> لا يكفي وحده دون فحص الأخطاء وصلاحية النموذج!
               </p>
             </div>
 
@@ -50,7 +50,7 @@ export const part2: FrameDef[] = [
                 <span className="text-[10px] text-[var(--muted)] font-bold">الأصغر أفضل</span>
               </div>
               <p className="text-[11px] text-[var(--text)] font-bold m-0">
-                يقيس حجم أخطاء التنبؤ، ويعطي <span className="text-amber-300">وزناً أكبر للأخطاء الكبيرة</span> بسبب تربيع الفروق. كلما قلت قيمته كان أفضل عند مقارنة نماذج على نفس البيانات وبنفس الوحدة.
+                <span className="text-sky-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>الجذر التربيعي لمتوسط مربعات الفروق بين القيم المتوقعة والفعلية (يعطي <span className="text-amber-300">وزناً أكبر للأخطاء الكبيرة</span>). الأصغر أفضل على نفس البيانات وبنفس الوحدة.
               </p>
             </div>
 
@@ -61,7 +61,7 @@ export const part2: FrameDef[] = [
                 <span className="font-mono text-xs text-amber-300 font-bold" dir="ltr">(2+5+2)/3 = 3</span>
               </div>
               <p className="text-[11px] text-[var(--text)] font-bold m-0">
-                متوسط القيم المطلقة للفروق: أحمد (90 و 88 ➔ 2)، محمد (80 و 75 ➔ 5)، علي (70 و 72 ➔ 2) ➔ <span className="text-emerald-300">MAE = 3 درجات</span>.
+                <span className="text-amber-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>متوسط القيم المطلقة للفروق بين القيم المتوقعة والفعلية (أقل تأثراً بالقيم المتطرفة). مثال: <span className="text-emerald-300">MAE = (2+5+2)/3 = 3 درجات</span>.
               </p>
             </div>
           </div>
@@ -110,7 +110,7 @@ export const part2: FrameDef[] = [
             <div className="space-y-2.5 text-xs font-bold">
               <div className="p-2.5 rounded-xl bg-sky-950/30 border border-sky-500/40">
                 <span className="text-sky-400 font-black block mb-0.5">🔗 الارتباط (Correlation):</span>
-                <span className="text-[var(--text)]">وجود علاقة أو نمط مشترك بين متغيرين (مبيعات الآيس كريم وحوادث السباحة تزيدان معاً في الصيف بسبب عامل ثالث مشترك وهو ارتفاع الحرارة).</span>
+                <span className="text-[var(--text)]">وجود علاقة أو نمط مشترك بين متغيرين (مبيعات الآيس كريم وحوادث السباحة تزيدان معاً بسبب <b>العامل المربك</b> — سبب ثالث خفي وهو ارتفاع الحرارة).</span>
               </div>
 
               <div className="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/40">

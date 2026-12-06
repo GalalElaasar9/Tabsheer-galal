@@ -23,7 +23,7 @@ export const part2: FrameDef[] = [
     ),
     render: () => (
       <Scene>
-        <Heading sub="الحذف (Deletion) · التعويض بالمتوسط أو الوسيط (Imputation) · وضع علامة (Flagging)">
+        <Heading sub="القيمة المفقودة: قيمة غائبة · طرق التعامل: الحذف (Deletion) · التعويض (Imputation) · وضع علامة (Flagging)">
           ٣ · التعامل مع القيم المفقودة (Missing Values) 🧩
         </Heading>
 
@@ -121,8 +121,12 @@ export const part2: FrameDef[] = [
                 <span className="font-black text-sm text-rose-400">📌 ما هي القيمة الشاذة (Outlier)؟</span>
                 <span className="text-[10px] text-[var(--muted)] font-mono">2, 3, 3, 4, 4, 5, 9999</span>
               </div>
-              <p className="text-xs text-[var(--text)] font-bold leading-relaxed mb-3">
-                هي <span className="text-rose-300">قيمة بعيدة عن معظم القيم</span> الموجودة في مجموعة البيانات (يمكن اكتشافها بصرياً عبر مخطط الصندوق <span className="font-mono text-sky-300">Box Plot</span>).
+              <p className="text-[11px] text-rose-200 font-bold leading-relaxed mb-2 p-2 rounded-xl bg-rose-950/35 border border-rose-500/40">
+                <span className="text-rose-400 font-black">التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                قيمة بعيدة عن باقي القيم (ليست أخطاء بالضرورة؛ فقد تنتج عن خطأ إدخال أو قياس، وقد تكون قيمة حقيقية نادرة). أما <span className="text-rose-300">القيمة غير الطبيعية</span> فهي قيمة شاذة ناتجة عن خطأ.
+              </p>
+              <p className="text-[11px] text-[var(--text)] font-bold leading-relaxed mb-2">
+                ويمكن اكتشافها بصرياً عبر مخطط الصندوق (<span className="font-mono text-sky-300">Box Plot</span>).
               </p>
 
               <div className="space-y-2 text-xs font-bold">
@@ -244,7 +248,7 @@ export const part2: FrameDef[] = [
     ),
     render: () => (
       <Scene>
-        <Heading sub="التحويل من نص إلى رقم · توحيد صيغ التاريخ والكتابة · والفرق بين تحويل النوع وتوحيد الصيغة">
+        <Heading sub="تغيير نوع البيانات مثل تحويل نص رقمي إلى رقم، وتوحيد الصيغ أو الترميز مثل توحيد كتابة التاريخ أو القيم الفئوية">
           ٦ · تحويل نوع البيانات وتوحيد الصيغ 🔄
         </Heading>
 
