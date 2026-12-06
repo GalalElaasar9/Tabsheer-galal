@@ -123,6 +123,7 @@ export const CURRICULUM_G2: UnitEntry[] = [
     lessons: [
       { n: 1, title: 'أساسيات التعلم الآلي', en: 'Machine Learning Basics', icon: '🤖', board: 'g2u7l1', badge: 'جديد' },
       { n: 2, title: 'الشبكات العصبية والتعلم العميق', en: 'Neural Networks & Deep Learning', icon: '🧠', board: 'g2u7l2', badge: 'جديد' },
+      { n: 3, title: 'نماذج اللغة الكبيرة والذكاء الاصطناعي التوليدي', en: 'Large Language Models & Generative AI', icon: '💬', board: 'g2u7l3', badge: 'جديد' },
     ],
   },
 ];
@@ -136,7 +137,7 @@ export const GRADES = [
     id: 'g2' as const,
     title: 'الصف الثاني الثانوي (بكالوريا)',
     sub: 'البرمجة والذكاء الاصطناعي · الترم الأول 2026 / 2027',
-    badge: '٩ دروس متاحة',
+    badge: '١٠ دروس متاحة',
     curriculum: CURRICULUM_G2,
   },
   {
