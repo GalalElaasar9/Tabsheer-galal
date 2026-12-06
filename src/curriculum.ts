@@ -48,7 +48,7 @@ export const CURRICULUM_G1: UnitEntry[] = [
     lessons: [
       { n: 1, title: 'التناظرية والرقمية والتحويل A/D و D/A', en: 'Analog & Digital', icon: '📶' },
       { n: 2, title: 'النظام الثنائي وكمية المعلومات (Bits & Bytes)', en: 'Binary & Information Units', icon: '🔢' },
-      { n: 3, title: 'التمثيل الرقمي للأحرف', en: 'Digital Representation of Characters', icon: '🔤', board: 'u6l3', badge: 'جديد' },
+      { n: 3, title: 'التمثيل الرقمي للأحرف', en: 'Digital Representation of Characters', icon: '🔤' },
       { n: 4, title: 'نظام الست عشري', en: 'Hexadecimal System', icon: '🔟' },
       { n: 5, title: 'العمليات الحسابية العددية والمتممات', en: 'Binary Arithmetic & Complements', icon: '➕' },
       { n: 6, title: 'رقمنة الصوت', en: 'Audio Digitization', icon: '🎙️' },
@@ -115,6 +115,13 @@ export const CURRICULUM_G2: UnitEntry[] = [
     lessons: [
       { n: 1, title: 'الاستدلال الإحصائي (التقدير واختبار الفرضيات)', en: 'Statistical Inference', icon: '🎯', board: 'u6l1' },
       { n: 2, title: 'استخدام تحليل الانحدار وتقييمه', en: 'Regression Analysis & Evaluation', icon: '📈', board: 'u6l2' },
+      { n: 3, title: 'تصور البيانات والتواصل', en: 'Data Visualization & Communication', icon: '📊', board: 'u6l3', badge: 'جديد' },
+    ],
+  },
+  {
+    unit: 'الفصل السابع', title: 'مقدمة في التعلم الآلي',
+    lessons: [
+      { n: 1, title: 'أساسيات التعلم الآلي', en: 'Machine Learning Basics', icon: '🤖', board: 'g2u7l1', badge: 'جديد' },
     ],
   },
 ];

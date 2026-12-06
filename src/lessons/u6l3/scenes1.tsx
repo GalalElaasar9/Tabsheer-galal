@@ -1,27 +1,24 @@
-// Board scenes · intro and part 1 (Digital Representation of Characters & ASCII).
+// Board scenes · Unit 6 · Lesson 3 · Part 1: Intro, Meaning & Functions, Choosing Core Charts
 import type { FrameDef } from '../../board/types';
-import {
-  Arrow, Box, Doodle, Heading, Line, Note, Num, Scene, Txt, Underline,
-} from '../../sketch/Sketch';
+import { Box, Doodle, Heading, Line, Num, Place, Scene, Txt, Underline } from '../../sketch/Sketch';
+import { IntroBarVsTableSvg, ThreeChartsSvg } from './visuals';
 
 const STOPS = [
-  'لغز الحروف والكمبيوتر',
-  'رمز الحرف ونظامه',
-  'نظام ASCII وسعة 1 Byte',
-  'قراءة جدول ASCII',
-  'تفكيك كلمة Hello و MILK',
-  'يونيكود ولغات العالم',
-  'UTF-8 مقابل UTF-16',
-  'الترميز وفك الترميز',
-  'تلف الأحرف (Corruption)',
-  'الرمز والخط (Font)',
-  'حساب حجم النصوص',
-  'تحدي المنهج المعتمد الشامل 🏁',
+  'الربط بالدرسين السابقين',
+  'تعريف تصور البيانات',
+  'وظيفتا تصور البيانات',
+  'عوامل اختيار الرسم البياني',
+  'الأعمدة · الخطي · المبعثر',
+  'الخريطة الحرارية ومفتاح الألوان',
+  'مخطط المستطيلات والجدولة',
+  'مشكلة تداخل النقاط',
+  'سرد قصص البيانات والمضلل',
+  'تطبيق مدير المدرسة والملخص 🏁',
 ];
 
 const STOP_PTS: [number, number][] = [
-  [1130, 310], [930, 340], [730, 310], [530, 340], [330, 310], [130, 340],
-  [130, 560], [330, 590], [530, 560], [730, 590], [930, 560], [1130, 590],
+  [1100, 330], [900, 330], [700, 330], [500, 330], [300, 330],
+  [300, 545], [500, 545], [700, 545], [900, 545], [1100, 545],
 ];
 
 export const intro: FrameDef[] = [
@@ -31,80 +28,62 @@ export const intro: FrameDef[] = [
     scene: true,
     notes: (
       <>
-        <p><b>مرحباً بكم يا شباب في أولى ثانوي!</b></p>
-        <p>النهارده هنبدأ الدرس التالت من الوحدة السادسة: <b>التمثيل الرقمي للأحرف (Digital Representation of Characters)</b>.</p>
-        <p>هنعرف مع بعض سر عظيم: إزاي الكمبيوتر اللي مبيفهمش غير سلك فيه كهربا (1) أو مفيش كهربا (0) يقدر يقرأ ويكتب أسماءنا، رسايلنا، البوستات، والكتب بلغات العالم كلها!</p>
+        <p><b>الدرس الثالث (6-3): تصور البيانات والتواصل</b></p>
+        <p>الصف الثاني الثانوي (بكالوريا) · الفصل السادس: تحليل البيانات والتواصل.</p>
+        <p>نتعلم مفهوم تصور البيانات، وظيفتيه الأساسيتين، اختيار الرسم المناسب (Bar / Line / Scatter / Heatmap / Treemap)، مشكلة تداخل النقاط (Overplotting)، وسرد القصص المستندة إلى البيانات (Data Storytelling).</p>
       </>
     ),
     render: () => (
       <Scene>
-        <Txt x={640} y={100} size={30} c="purple">
-          الصف الأول الثانوي · الوحدة السادسة · التناظرية والرقمية · الدرس الثالث
-        </Txt>
-        <Txt x={640} y={230} size={105}>
-          التمثيل الرقمي للأحرف
-        </Txt>
-        <Underline x={370} y={305} w={540} c="red" />
-        <Txt x={640} y={355} size={46} c="blue">
-          Digital Representation of Characters
-        </Txt>
+        <Txt x={640} y={110} size={28} c="purple">الصف الثاني الثانوي · بكالوريا · الفصل السادس · الدرس الثالث (6-3)</Txt>
+        <Txt x={640} y={205} size={56}>تصور البيانات والتواصل</Txt>
+        <Txt x={640} y={272} size={38} c="blue">الرسوم البيانية · البيانات متعددة المتغيرات · سرد قصص البيانات</Txt>
+        <Underline x={330} y={312} w={620} c="blue" />
+        <Txt x={640} y={360} size={26} c="blue">Data Visualization · Heatmap · Treemap · Overplotting · Data Storytelling</Txt>
 
         {[
-          ['🔤', 'الحرف (Character)'],
-          ['🔢', 'رمز الحرف (Code)'],
-          ['🗂️', 'ASCII (256 نوع)'],
-          ['🌐', 'Unicode (عالمي)'],
-          ['🖋️', 'الخط (Font)'],
+          ['📊', 'الأعمدة والخطي والمبعثر'],
+          ['🗺️', 'الخريطة الحرارية'],
+          ['🧩', 'مخطط المستطيلات'],
+          ['🫧', 'تداخل النقاط'],
+          ['📖', 'سرد قصص البيانات'],
         ].map(([icon, label], i) => (
           <Doodle
             key={label}
-            x={1070 - i * 215}
-            y={520}
+            x={1080 - i * 220}
+            y={535}
             icon={icon}
-            size={95}
+            size={80}
             label={label}
+            lsize={18}
             lc="blue"
             at={1}
-            delay={i * 0.25}
+            delay={i * 0.2}
           />
         ))}
       </Scene>
     ),
   },
-
   {
     id: 'journey',
-    title: 'خريطة الدرس وأهدافه',
+    title: 'رحلة الدرس',
     scene: true,
     notes: (
       <>
-        <p><b>أهداف الدرس الرئيسية (طبقا لكتاب الوزارة ودليل المنهج المعتمد):</b></p>
-        <ul>
-          <li>فهم لماذا لا يستطيع الحاسوب فهم الحروف مباشرة وحاجته للتمثيل الرقمي.</li>
-          <li>تعريف <b>رمز الحرف (Character code)</b> و <b>نظام رموز الأحرف (Character code system)</b>.</li>
-          <li>التعرف على نظام <b>ASCII</b> وسعته (1 Byte = 8 Bits = 256 نوعاً) ومكوناته وعيوبه.</li>
-          <li>إتقان قراءة جدول ASCII وتحويل الكلمات إلى ثنائي وست عشري وفك شفراتها (Hello, MILK, Love).</li>
-          <li>فهم نظام <b>Unicode</b> وسعته الهائلة (65,536 نوعاً في 2 بايت) والفرق بين UTF-8 و UTF-16.</li>
-          <li>التمييز بين <b>الترميز (Encoding)</b> و <b>فك الترميز (Decoding)</b>.</li>
-          <li>شرح أسباب حدوث <b>تلف وتشوّه الأحرف (Character corruption)</b> وكيفية علاجه.</li>
-          <li>توضيح العلاقة التكاملية بين <b>رمز الحرف والخط (Font)</b> وأنواعه الثلاثة (Serif, Sans-serif, Semi-cursive).</li>
-          <li>حساب حجم البيانات النصية في الذاكرة (عدد الأحرف × حجم البايت).</li>
-        </ul>
+        <p><b>خريطة محطات الدرس:</b> 10 محطات تغطي الربط بالدرسين السابقين، تعريف تصور البيانات ووظيفتيه، اختيار الرسم المناسب، البيانات متعددة المتغيرات، Overplotting، سرد قصص البيانات، وتطبيق مدير المدرسة.</p>
       </>
     ),
     render: () => (
       <Scene>
-        <Heading>خريطة رحلتنا النهارده 🗺️</Heading>
-        <Box x={150} y={135} w={980} h={100} c="pink" fill="pink" size={32} tc="ink">
-          ❓ إزاي ضغطة زرار على الكيبورد بتتحول لأصفار ووحايد في الذاكرة… وترجع تترسم كلمة جميلة على الشاشة؟
+        <Heading>خريطة محطات تصور البيانات والتواصل 🗺️</Heading>
+        <Box x={110} y={135} w={1060} h={95} c="pink" fill="pink" size={22} tc="ink">
+          ❓ إزاي نحول الأرقام والنتائج من مجرد جداول صامتة إلى رسوم بيانية صادقة تساعدنا نفهم البيانات ونوصلها للآخرين بوضوح؟
         </Box>
-        <Line at={1} c="ink" sw={3} dashed pts={[...STOP_PTS.slice(0, 6), [70, 450], ...STOP_PTS.slice(6)]} />
+        <Line at={1} c="ink" sw={3} dashed pts={[...STOP_PTS.slice(0, 5), [200, 330], [140, 438], [200, 545], ...STOP_PTS.slice(5)]} />
         {STOP_PTS.map(([x, y], i) => (
           <span key={i} className="contents">
-            <Num x={x} y={y} n={i + 1} c={i < 6 ? 'blue' : 'green'} at={1} delay={0.2 + i * 0.1} />
-            <Txt x={x} y={y + 44} size={23} at={1} delay={0.2 + i * 0.1}>
-              {STOPS[i]}
-            </Txt>
+            <Num at={1} delay={i * 0.1} x={x} y={y} n={i + 1} c="purple" />
+            <Txt at={1} delay={i * 0.1} x={x} y={y + 48} size={14}>{STOPS[i]}</Txt>
           </span>
         ))}
       </Scene>
@@ -114,205 +93,199 @@ export const intro: FrameDef[] = [
 
 export const part1: FrameDef[] = [
   {
-    id: 'why-digital-rep',
-    title: 'لماذا نحتاج التمثيل الرقمي للأحرف؟',
+    id: 'intro-visualization-meaning',
+    title: 'مقدمة الدرس وتعريف تصور البيانات ووظيفتاه',
     scene: true,
     notes: (
       <>
-        <p><b>المشكلة الجوهرية:</b> الكمبيوتر أعمى تماماً عن الحروف الأبجدية، الأشكال، والنصوص!</p>
-        <p>المعالج (CPU) والذاكرة (RAM) عبارة عن مليارات المفاتيح والترانزستورات الدقيقة، لا تفهم إلا حالتين فقط: "تيار مرتفع (1)" أو "تيار منخفض (0)".</p>
-        <p>إذن عندما تكتب الحرف <b>'A'</b>، الكمبيوتر لا يعرف شكل حرف 'A' إطلاقاً! الحل الوحيد هو الاتفاق على لغة مشتركة: أن نعطي كل حرف ورمز في الدنيا "رقماً فريداً" يعبر عنه، ثم نخزن هذا الرقم في الذاكرة بالنظام الثنائي.</p>
+        <p><b>١. الربط بالدرسين السابقين + ٢. معنى تصور البيانات ووظيفتاه</b></p>
+        <p>نربط الاستدلال الإحصائي (6-1) وتحليل الانحدار (6-2) بتصور البيانات (6-3) عبر مثال متوسطات الصفوف ومدير المدرسة، ثم نعرض التعريف الرسمي ووظيفتي تصور البيانات وجدول المقارنة.</p>
       </>
     ),
     render: () => (
       <Scene>
-        <Heading sub="الحاسوب لا يفهم إلا لغة الأرقام الثنائية">١ · لغز الحروف والكمبيوتر 🧩</Heading>
+        <Heading>١ &amp; ٢ · من الأرقام المجردة إلى تصور البيانات (Data Visualization) 📊</Heading>
 
-        {/* User Side */}
-        <Doodle x={1080} y={260} icon="🧑‍💻" size={130} c="blue" fill="blue" label="أنت (المستخدم)" lc="blue" />
-        <Box x={980} y={380} w={200} h={80} c="blue" at={1}>
-          يكتب حرف: "A"
-        </Box>
+        <Place x={50} y={108} w={575} h={590}>
+          <div className="grid gap-2.5 text-right" dir="rtl">
+            <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5">
+              <div className="font-bold text-amber-300 text-[13.5px]">🔗 ١. مقدمة الدرس — الربط بالدرسين السابقين</div>
+              <p className="text-[12.5px] leading-relaxed mt-1">
+                في مشروع المدرسة: بالدرس الأول استخدمنا <b>الاستدلال الإحصائي</b> لنستنتج معلومات عن الطلاب، وفي الدرس الثاني استخدمنا <b>تحليل الانحدار</b> لنتوقع درجات الطلاب أو المبيعات.
+              </p>
+              <div className="mt-1.5 text-[12px] bg-black/25 rounded-lg p-2">
+                <div>لو وصلت لنتائج: متوسط الصف الأول <b>75</b> · الثاني <b>82</b> · الثالث <b>90</b>، وعرضتها أرقاماً فقط على مدير المدرسة فسيحتاج وقتاً للمقارنة؛ أما عند تحويلها لرسم بياني بالأعمدة (مثلاً درجات المواد <b>85، 78، 92</b>) فيرى المدير الفرق بسرعة!</div>
+              </div>
+              <div className="mt-1.5"><IntroBarVsTableSvg /></div>
+            </div>
 
-        {/* Arrow to Computer */}
-        <Arrow from={[960, 420]} to={[660, 420]} c="red" at={2} label="إشارة كهربائية" lc="red" />
-
-        {/* Question Mark Center */}
-        <Txt x={810} y={350} size={70} c="red" at={2}>
-          ❓
-        </Txt>
-        <Txt x={810} y={480} size={26} c="red" at={2}>
-          الكمبيوتر مش شايف حرف 'A'!
-        </Txt>
-
-        {/* Computer Side */}
-        <Doodle x={520} y={260} icon="💻" size={140} c="orange" fill="orange" label="المعالج والذاكرة (CPU & RAM)" lc="orange" at={1} />
-        <Box x={400} y={380} w={240} h={130} c="orange" at={3}>
-          <div style={{ fontSize: 22, lineHeight: 1.4 }}>
-            ⚡ فقط نبضات كهرباء:<br />
-            <b>1</b> (مرتفع) أو <b>0</b> (منخفض)<br />
-            <span style={{ color: 'var(--pen-green)' }}>01000001 (ثنائي)</span>
+            <div className="rounded-xl border border-sky-500/40 bg-sky-500/10 p-2.5">
+              <div className="font-bold text-sky-300 text-[13.5px]">
+                💡 ٢. تعريف تصور البيانات <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>
+              </div>
+              <p className="text-[12.5px] leading-relaxed mt-1">
+                <b>التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>:</b> تمثيل البيانات كرسوم بيانية أو أشكال بحيث يمكن إدراك السمات التي يصعب قراءتها من الأرقام وحدها بصرياً.
+              </p>
+              <p className="text-[12px] text-[var(--muted)] mt-1">
+                <b>بمعنى أبسط:</b> بدل ما تعرض 1000 رقم في جدول، تحوّلها لرسم بياني يساعدك تفهم المعلومات بسرعة وتوصلها للآخرين.
+              </p>
+            </div>
           </div>
-        </Box>
+        </Place>
 
-        {/* Solution Note */}
-        <Note x={100} y={220} w={260} h={300} color="green" rot={2} size={24} at={4}>
-          <div style={{ lineHeight: 1.5 }}>
-            💡 <b>الحل العبقري:</b><br />
-            هنعمل جدول شفرة متفق عليه دولياً:<br /><br />
-            كل حرف هنعيّن له رقم مميز خاص بيه:<br />
-            'A' = 65<br />
-            'B' = 66<br />
-            'a' = 97<br />
-            وهكذا!
+        <Place x={645} y={108} w={585} h={590}>
+          <div className="grid gap-2.5 text-right" dir="rtl">
+            <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2.5">
+              <div className="font-bold text-emerald-300 text-[13.5px]">
+                🔍 الوظيفة الأولى: تعميق فهم المحلل نفسه <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>
+              </div>
+              <p className="text-[12px] mt-1 leading-relaxed">
+                <b>التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>:</b> إدراك توزيع البيانات واتجاهاتها والقيم الشاذة وغيرها بصرياً واكتساب رؤى.
+              </p>
+              <ul className="text-[12px] list-disc pr-4 mt-1 space-y-0.5">
+                <li>ملاحظة الأنماط، اكتشاف الاتجاهات، ملاحظة القيم الشاذة، وفهم العلاقات بين المتغيرات.</li>
+                <li><b>مثال:</b> جدول درجات الطلاب على مدار <b>10 شهور</b> يصعب قراءة اتجاهه رقمياً، لكن برسم خطي يتضح هل الدرجات تزيد أم تقل.</li>
+              </ul>
+            </div>
+
+            <div className="rounded-xl border border-purple-500/40 bg-purple-500/10 p-2.5">
+              <div className="font-bold text-purple-300 text-[13.5px]">
+                📢 الوظيفة الثانية: توصيل البيانات للآخرين <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>
+              </div>
+              <p className="text-[12px] mt-1 leading-relaxed">
+                <b>التعريف <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>:</b> عرض النتائج والاستنتاجات مع ما يدعمها، بطريقة واضحة للجمهور.
+              </p>
+              <p className="text-[12px] mt-1">
+                <b>مثال:</b> مدير المدرسة (جمهور غير متخصص في تحليل البيانات) لا يحتاج رؤية كل الأرقام الأصلية، بل رسم واضح يبيّن له متوسط درجات كل صف.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-white/15 bg-black/25 p-2.5">
+              <div className="font-bold text-[13px] mb-1.5">⚖️ الفرق بين الوظيفتين</div>
+              <table className="w-full text-[11.5px] border-collapse">
+                <thead>
+                  <tr className="border-b border-white/15 text-sky-300">
+                    <th className="py-1 px-2 text-right">تعميق فهم المحلل</th>
+                    <th className="py-1 px-2 text-right">توصيل البيانات للآخرين</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/10">
+                  <tr>
+                    <td className="py-1 px-2">مساعدة المحلل على اكتشاف الأنماط</td>
+                    <td className="py-1 px-2">مساعدة الجمهور على فهم النتائج</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1 px-2">التركيز على الاستكشاف والتحليل</td>
+                    <td className="py-1 px-2">التركيز على التوضيح والتواصل</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1 px-2">اكتشاف الاتجاهات والقيم الشاذة</td>
+                    <td className="py-1 px-2">عرض الاستنتاجات والمقارنات</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </Note>
+        </Place>
       </Scene>
     ),
   },
-
   {
-    id: 'char-code-and-system',
-    title: 'رمز الحرف ونظام رموز الأحرف',
+    id: 'choosing-chart-types',
+    title: 'اختيار الرسم البياني المناسب وأشهر ٣ رسوم',
     scene: true,
     notes: (
       <>
-        <p><b>التعريفان الأساسيان المقرران في كتاب الوزارة (ص 76) والمنهج المعتمد (ص 104):</b></p>
-        <p><b>١. رمز الحرف (Character code):</b> قيمة رقمية فريدة يتم تعيينها لكل حرف، أو رمز، أو أمر تحكم حتى يستطيع الكمبيوتر التعرف عليه وتخزينه ومعالجته.</p>
-        <p><b>٢. نظام رموز الأحرف (Character code system):</b> هو النظام أو الجدول المعتمد الذي يلخص ويحدد المراسلات والعلاقات بين الحروف ورموزها الرقمية الخاصة بها.</p>
-        <p><b>تشبيه تربوي يقرب المفهوم جداً للطلاب:</b></p>
-        <p>تخيّل لجنة امتحانات الثانوية العامة: كل طالب له اسم وشخصية، لكن كنترول الامتحانات يعطي كل طالب "رقم جلوس" فريد لا يتكرر! رقم الجلوس هو (Character code)، وسجل الكنترول الكبير الذي يربط اسم كل طالب برقم جلوسه هو (Character code system).</p>
+        <p><b>٣. اختيار الرسم البياني المناسب</b></p>
+        <p>نستعرض العوامل الخمسة لاختيار الرسم، ثم أشهر 3 رسوم: Bar Chart (الأعمدة)، Line Chart (الخطي)، وScatter Plot (المبعثر) مع أمثلتها وجدول المقارنة.</p>
       </>
     ),
     render: () => (
       <Scene>
-        <Heading sub="المفاهيم التأسيسية المقررة في المنهج">٢ · ما هو رمز الحرف ونظامه؟ 📋</Heading>
+        <Heading>٣ · اختيار الرسم البياني المناسب وأشهر ٣ رسوم أساسية 📈</Heading>
 
-        {/* Definition 1: Character Code */}
-        <Box x={660} y={160} w={540} h={180} c="blue" fill="blue" at={1}>
-          <div style={{ textAlign: 'right', padding: '10px 20px', lineHeight: 1.5 }}>
-            <span style={{ fontSize: 32, fontWeight: 'bold', color: 'var(--pen-blue)' }}>
-              ① رمز الحرف (Character code):
-            </span>
-            <br />
-            <span style={{ fontSize: 24, color: 'var(--pen-ink)' }}>
-              قيمة رقمية فريدة يتم تعيينها لكل حرف، رمز، أو أمر تحكم، ليتعرف عليه الكمبيوتر ويخزنه ويعالجه.
-            </span>
-          </div>
-        </Box>
-
-        {/* Definition 2: Character Code System */}
-        <Box x={80} y={160} w={540} h={180} c="purple" fill="purple" at={2}>
-          <div style={{ textAlign: 'right', padding: '10px 20px', lineHeight: 1.5 }}>
-            <span style={{ fontSize: 32, fontWeight: 'bold', color: 'var(--pen-purple)' }}>
-              ② نظام رموز الأحرف (Character code system):
-            </span>
-            <br />
-            <span style={{ fontSize: 24, color: 'var(--pen-ink)' }}>
-              الجدول أو النظام الشامل الذي يلخص ويحدد المراسلات الدقيقة بين الحروف ورموزها الرقمية.
-            </span>
-          </div>
-        </Box>
-
-        {/* Real-world Metaphor: School Exam Control */}
-        <Box x={80} y={390} w={1120} h={250} c="green" at={3}>
-          <div style={{ textAlign: 'right', padding: '15px 30px' }}>
-            <div style={{ fontSize: 28, fontWeight: 'bold', color: 'var(--pen-green)', marginBottom: 12 }}>
-              🏫 تشبيه واقعي ممتع: كنترول الامتحانات ورقم الجلوس!
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', fontSize: 22, lineHeight: 1.6 }}>
-              <div style={{ background: 'var(--tint-blue)', padding: '12px 18px', borderRadius: 12 }}>
-                <b>👤 في المدرسة:</b><br />
-                • كل طالب هو (حرف أو رمز).<br />
-                • <b>رقم الجلوس</b> الخاص بالطالب = <b>رمز الحرف (Character Code)</b>.<br />
-                • لا يمكن لطالبين أن يأخذا نفس رقم الجلوس!
-              </div>
-              <div style={{ background: 'var(--tint-purple)', padding: '12px 18px', borderRadius: 12 }}>
-                <b>📖 سجل الكنترول العام:</b><br />
-                • الجدول الكبير الذي يكتب فيه الكنترول: فلان رقمه 101 وفلانة رقمها 102.<br />
-                • هذا السجل هو <b>نظام رموز الأحرف (Character Code System)</b>!
+        <Place x={50} y={108} w={1180} h={590}>
+          <div className="grid gap-2.5 text-right" dir="rtl">
+            {/* 5 Factors */}
+            <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div className="font-bold text-amber-300 text-[13px]">🎯 مش كل البيانات ينفع نعرضها بنفس الرسم — نختار الرسم حسب ٥ عوامل:</div>
+              <div className="flex flex-wrap gap-1.5 text-[12px]">
+                {['نوع البيانات', 'السؤال المطلوب', 'الجمهور المستهدف', 'عدد المتغيرات', 'نوع المقارنة المطلوبة'].map(f => (
+                  <span key={f} className="px-2.5 py-0.5 rounded-full bg-black/30 border border-amber-400/30">{f}</span>
+                ))}
               </div>
             </div>
-          </div>
-        </Box>
-      </Scene>
-    ),
-  },
 
-  {
-    id: 'ascii-overview',
-    title: 'نظام ASCII وسعة 1 Byte',
-    scene: true,
-    notes: (
-      <>
-        <p><b>نظام ASCII (American Standard Code for Information Interchange):</b></p>
-        <p>هو أشهر وأقدم نظام قياسي معتمد لترميز الأحرف والرموز في الحاسوب.</p>
-        <p><b>ماذا يدعم ASCII؟</b></p>
-        <ul>
-          <li>الأحرف الإنجليزية الكبيرة من A إلى Z.</li>
-          <li>الأحرف الإنجليزية الصغيرة من a إلى z.</li>
-          <li>الأرقام الحسابية من 0 إلى 9.</li>
-          <li>الرموز الخاصة مثل: (!, @, #, $, %, &, *, /).</li>
-          <li><b>أحرف التحكم (Control Characters):</b> رموز لا تُطبع على الشاشة بل تتحكم في الأجهزة والطرفيات، مثل زر الرجوع Backspace، مسافة Space (كودها 32)، وسطر جديد Newline.</li>
-        </ul>
-        <p><b>القاعدة الحسابية للسعة:</b></p>
-        <p>يُمثل كل حرف في ASCII بحجم <b>1 Byte (8 Bits)</b>. وبما أن كل بت له احتمالان (0 أو 1)، فإن عدد الأنواع التي يمكن تمثيلها هي: <b>2⁸ = 256 نوعاً من الأحرف والرموز</b>.</p>
-        <p><b>العيب القاتل:</b> ASCII صُمم بالكامل للغة الإنجليزية والرموز الغربية فقط، ولا يدعم لغات العالم كالعربية والصينية واليابانية والروسية!</p>
-      </>
-    ),
-    render: () => (
-      <Scene>
-        <Heading sub="American Standard Code for Information Interchange">٣ · نظام كود ASCII وسعته 🇺🇸</Heading>
+            {/* 3 Cards for Bar, Line, Scatter */}
+            <div className="grid grid-cols-3 gap-3">
+              <div className="rounded-xl border border-sky-500/40 bg-sky-500/10 p-2.5">
+                <div className="font-bold text-sky-300 text-[13.5px]">أولاً: الرسم بالأعمدة (Bar Chart)</div>
+                <p className="text-[12px] mt-1"><b>الاستخدام:</b> المقارنة بين الفئات.</p>
+                <div className="mt-1.5 rounded-lg bg-black/25 p-2 text-[11.5px]">
+                  <div className="font-bold text-sky-200 mb-1">مثال: مقارنة متوسط درجات ٣ فصول</div>
+                  <div className="flex justify-between"><span>الفصل الأول: <b>75</b></span><span>الثاني: <b>82</b></span><span>الثالث: <b>90</b></span></div>
+                </div>
+                <p className="text-[11.5px] text-emerald-300 mt-1.5"><b>متى أستخدمه؟</b> لما يكون هدفي مقارنة قيم بين فئات مختلفة.</p>
+              </div>
 
-        {/* ASCII Scope Card */}
-        <Box x={640} y={160} w={560} h={250} c="blue" fill="blue" at={1}>
-          <div style={{ textAlign: 'right', padding: '15px 25px', lineHeight: 1.6 }}>
-            <span style={{ fontSize: 30, fontWeight: 'bold', color: 'var(--pen-blue)' }}>
-              ماذا يدعم نظام ASCII؟
-            </span>
-            <ul style={{ fontSize: 22, marginTop: 8, listStyleType: 'disc', paddingRight: 20 }}>
-              <li>🔠 الحروف الإنجليزية الكبيرة (A - Z) والصغيرة (a - z).</li>
-              <li>🔢 الأرقام الرياضية (0 - 9).</li>
-              <li>⚡ الرموز الخاصة مثل (!, @, #, $, %, &).</li>
-              <li>🎛️ <b>أحرف التحكم (Control Characters):</b> رموز غير مطبوعة توجه الكمبيوتر والطرفيات (مثل مفتاح المسافة SP والحذف DEL والسطر الجديد).</li>
-            </ul>
-          </div>
-        </Box>
+              <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2.5">
+                <div className="font-bold text-emerald-300 text-[13.5px]">ثانياً: الرسم الخطي (Line Chart)</div>
+                <p className="text-[12px] mt-1"><b>الاستخدام:</b> عرض التغيّر عبر الزمن أو ترتيب معين.</p>
+                <div className="mt-1.5 rounded-lg bg-black/25 p-2 text-[11.5px]">
+                  <div className="font-bold text-emerald-200 mb-1">مثال: درجات طالب في ٥ اختبارات</div>
+                  <div>الأول <b>60</b> ← الثاني <b>65</b> ← الثالث <b>75</b> ← الرابع <b>80</b> ← الخامس <b>90</b> (تحسّن مستمر)</div>
+                </div>
+                <p className="text-[11.5px] text-emerald-300 mt-1.5"><b>متى أستخدمه؟</b> لما أتابع التغيرات والاتجاهات مع الوقت.</p>
+              </div>
 
-        {/* Capacity Math Card */}
-        <Box x={80} y={160} w={520} h={250} c="green" fill="green" at={2}>
-          <div style={{ textAlign: 'center', padding: '15px', lineHeight: 1.5 }}>
-            <span style={{ fontSize: 28, fontWeight: 'bold', color: 'var(--pen-green)' }}>
-              قاعدة السعة وحجم الحرف ⚖️
-            </span>
-            <div style={{ fontSize: 22, marginTop: 10 }}>
-              يُمثل الحرف في ASCII باستخدام:<br />
-              <b style={{ fontSize: 32, color: 'var(--pen-blue)' }}>1 Byte = 8 Bits</b>
+              <div className="rounded-xl border border-purple-500/40 bg-purple-500/10 p-2.5">
+                <div className="font-bold text-purple-300 text-[13.5px]">ثالثاً: المخطط المبعثر (Scatter Plot)</div>
+                <p className="text-[12px] mt-1"><b>الاستخدام:</b> دراسة العلاقة بين متغيرين كميين.</p>
+                <div className="mt-1.5 rounded-lg bg-black/25 p-2 text-[11.5px]">
+                  <div className="font-bold text-purple-200 mb-1">مثال: ساعات المذاكرة (أفقي) × الدرجات (رأسي)</div>
+                  <div>كل طالب = نقطة. من يذاكرون أكثر يحققون درجات أعلى. <span className="text-rose-300 font-bold">⚠️ تنبيه: ده ارتباط، مش إثبات للسببية!</span></div>
+                </div>
+                <p className="text-[11.5px] text-emerald-300 mt-1.5"><b>متى أستخدمه؟</b> لما عايز أشوف العلاقة أو الارتباط بين متغيرين كميين.</p>
+              </div>
             </div>
-            <div style={{ marginTop: 10, background: 'var(--surface)', padding: '8px 12px', borderRadius: 10, display: 'inline-block' }}>
-              <span style={{ fontSize: 24, fontWeight: 'bold', color: 'var(--pen-purple)' }}>
-                2⁸ = 256 نوعاً من الأحرف
-              </span>
-            </div>
-            <p style={{ fontSize: 18, color: 'var(--pen-ink)', marginTop: 8 }}>
-              (بدون استخدام تقنيات خاصة، 1 بايت يمثل 256 نوعاً فريداً)
-            </p>
-          </div>
-        </Box>
 
-        {/* The Fatal Flaw */}
-        <Box x={80} y={445} w={1120} h={185} c="red" fill="red" at={3}>
-          <div style={{ textAlign: 'right', padding: '15px 30px' }}>
-            <span style={{ fontSize: 28, fontWeight: 'bold', color: 'var(--pen-red)' }}>
-              ⚠️ العيب الخطير في نظام ASCII:
-            </span>
-            <p style={{ fontSize: 23, lineHeight: 1.6, marginTop: 8 }}>
-              نظام ASCII يتسع لـ 256 رمزاً فقط، وهي تكفي الإنجليزية بالكاد!<br />
-              <b>لا يدعم لغات العالم الأخرى إطلاقاً</b> (زي اللغة العربية، الصينية، الهيروغليفية، إلخ).<br />
-              وهذا العيب كان السبب المباشر لظهور نظام <b>Unicode</b> العالمي!
-            </p>
+            {/* Visual + Comparison table */}
+            <div className="grid grid-cols-12 gap-3 items-center">
+              <div className="col-span-7 rounded-xl border border-white/10 bg-black/20 p-2">
+                <ThreeChartsSvg />
+              </div>
+              <div className="col-span-5 rounded-xl border border-white/15 bg-black/25 p-2.5">
+                <div className="font-bold text-[13px] mb-1.5">📋 مقارنة سريعة بين الرسوم الثلاثة</div>
+                <table className="w-full text-[11.5px] border-collapse">
+                  <thead>
+                    <tr className="border-b border-white/15 text-amber-300">
+                      <th className="py-1 px-2 text-right">الرسم</th>
+                      <th className="py-1 px-2 text-right">الهدف الأساسي</th>
+                      <th className="py-1 px-2 text-right">مثال</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/10">
+                    <tr>
+                      <td className="py-1.5 px-2 font-bold text-sky-300" dir="ltr">Bar Chart</td>
+                      <td className="py-1.5 px-2">مقارنة فئات</td>
+                      <td className="py-1.5 px-2">درجات ٣ فصول</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 px-2 font-bold text-emerald-300" dir="ltr">Line Chart</td>
+                      <td className="py-1.5 px-2">تغيّر عبر الزمن</td>
+                      <td className="py-1.5 px-2">تطور الدرجات عبر الشهور</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 px-2 font-bold text-purple-300" dir="ltr">Scatter Plot</td>
+                      <td className="py-1.5 px-2">علاقة بين متغيرين كميين</td>
+                      <td className="py-1.5 px-2">ساعات المذاكرة والدرجات</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
-        </Box>
+        </Place>
       </Scene>
     ),
   },
