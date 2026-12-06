@@ -5,6 +5,7 @@ import { OrderActivity, QuestionList, RevealCard, ScoredQuiz } from '../../kit/q
 import { APPLIED, CHECKS, ORDERS, QUIZ } from './data';
 import { intro, part1 } from './scenes1';
 import { part2 } from './scenes2';
+import { part3 } from './scenes3';
 import { SCRIPT, TAG } from './script';
 import { Tag } from '../../sketch/Sketch';
 
@@ -58,6 +59,8 @@ const lesson: LessonDef = {
         part2[1], // training-loss-backprop
         part2[2], // stages-generalization-overfitting
         part2[3], // deep-learning-and-compare
+        part3[0], // deep-learning-leap
+        part3[1], // lesson2-final-summary
         check('check-training', 'تأكد من فهمك للتدريب والتعميم وفرط التخصيص', CHECKS.trainingAndDeep),
         order('order-neuron', 'رتّب خطوات عمل الخلية العصبية بالترتيب الصحيح', ORDERS.neuronSteps),
       ],

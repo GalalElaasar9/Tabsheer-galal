@@ -160,14 +160,27 @@ export const part1: FrameDef[] = [
     ),
     render: () => (
       <Scene>
-        <Heading sub="تدفق البيانات من البكسلات إلى استخراج السمات ثم احتمالات الفئات">
+        <Heading sub="تدفق البيانات من البكسلات إلى استخراج السمات ثم احتمالات الفئات · الطبقة: مجموعة من الخلايا العصبية في مرحلة واحدة (تستقبل، تعالج، تجيب)">
           ٢ · مكونات الشبكة العصبية (الطبقات الثلاث) 🏗️
         </Heading>
 
-        {/* Top diagram */}
-        <Place x={50} y={110} w={1180} h={175} at={1}>
-          <div className="p-2 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--border)] h-full flex items-center justify-center shadow-sm">
-            <NeuralLayersSvg />
+        {/* Top diagram + Textbook Layer definition */}
+        <Place x={50} y={108} w={1180} h={178} at={1}>
+          <div className="p-2.5 rounded-2xl bg-[var(--surface-2)] border-2 border-[var(--border)] h-full flex items-center justify-between gap-3 shadow-sm">
+            <div className="w-[310px] shrink-0 rounded-xl bg-[var(--primary-soft)] border border-[var(--primary)] p-3 text-right font-sans" dir="rtl">
+              <div className="font-black text-[var(--primary)] text-[13px] mb-1">
+                🧱 الطبقة (Layer) <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>
+              </div>
+              <p className="text-[11.8px] text-[var(--text)] font-bold leading-relaxed">
+                مجموعة من الخلايا العصبية في مرحلة واحدة.
+              </p>
+              <div className="mt-1.5 text-[11px] text-[var(--muted)] font-semibold">
+                وظيفة الطبقات الثلاث: <b>تستقبل، تعالج، تجيب</b>.
+              </div>
+            </div>
+            <div className="flex-1 flex items-center justify-center">
+              <NeuralLayersSvg />
+            </div>
           </div>
         </Place>
 

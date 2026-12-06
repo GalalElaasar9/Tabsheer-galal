@@ -92,6 +92,10 @@ export const part2: FrameDef[] = [
                 <span className="text-[var(--info)] font-black">التعريف <span className="text-[10px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
                 عملية تعديل معلمات الشبكة تدريجياً لتقليل دالة الخسارة على بيانات التدريب.
               </p>
+              <p className="text-[12px] text-[var(--text)] font-bold mt-2 pt-2 border-t border-[var(--info)]/30">
+                <span className="text-[var(--info)] font-black">بيانات التدريب <span className="text-[9.5px] font-normal text-[var(--muted)]">(من كتاب الوزارة)</span>: </span>
+                الأمثلة الموسومة التي تتعلم منها الشبكة.
+              </p>
             </div>
 
             <div className="rounded-xl bg-[var(--danger-soft)] border border-[var(--danger)] p-3.5 text-[12.5px] text-[var(--text)] font-semibold space-y-1.5">

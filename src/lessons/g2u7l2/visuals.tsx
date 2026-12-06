@@ -181,3 +181,49 @@ export function DeepHierarchySvg() {
     </svg>
   );
 }
+
+/** 6. مجالات تطبيقات التعلم العميق الثلاثة */
+export function DeepApplicationsSvg() {
+  const domains = [
+    {
+      x: 308,
+      title: 'التعرف على الصور',
+      icon: '🖼️',
+      items: ['التعرف على الوجه', 'تحليل الصور الطبية', 'السيارات ذاتية القيادة'],
+      c: 'var(--info)',
+      bg: 'var(--info-soft)',
+    },
+    {
+      x: 162,
+      title: 'التعرف على الصوت',
+      icon: '🎙️',
+      items: ['تحويل الكلام إلى نص', 'السماعات الذكية', 'الترجمة الآلية'],
+      c: 'var(--safe)',
+      bg: 'var(--safe-soft)',
+    },
+    {
+      x: 16,
+      title: 'معالجة اللغة الطبيعية',
+      icon: '💬',
+      items: ['تلخيص النصوص', 'الإجابة عن الأسئلة', 'الترجمة الآلية'],
+      c: 'var(--primary)',
+      bg: 'var(--primary-soft)',
+    },
+  ];
+  return (
+    <svg viewBox="0 0 460 158" className="w-full h-auto max-w-[460px] mx-auto" role="img" aria-label="أهم مجالات تطبيقات التعلم العميق">
+      <rect x="6" y="6" width="448" height="146" rx="12" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.4" />
+      {domains.map((d) => (
+        <g key={d.title}>
+          <rect x={d.x} y="16" width="136" height="126" rx="10" fill={d.bg} stroke={d.c} strokeWidth="1.5" />
+          <text x={d.x + 68} y="40" textAnchor="middle" fontSize="20">{d.icon}</text>
+          <text x={d.x + 68} y="59" textAnchor="middle" fill={d.c} fontSize="10.8" fontWeight="800">{d.title}</text>
+          <line x1={d.x + 14} y1="67" x2={d.x + 122} y2="67" stroke={d.c} strokeWidth="1" opacity="0.45" />
+          <text x={d.x + 68} y="86" textAnchor="middle" fill="var(--text)" fontSize="9.2" fontWeight="700">• {d.items[0]}</text>
+          <text x={d.x + 68} y="105" textAnchor="middle" fill="var(--text)" fontSize="9.2" fontWeight="700">• {d.items[1]}</text>
+          <text x={d.x + 68} y="124" textAnchor="middle" fill="var(--text)" fontSize="9.2" fontWeight="700">• {d.items[2]}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}

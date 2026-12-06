@@ -30,6 +30,12 @@ export const SCRIPT: Record<string, string[]> = {
   'deep-learning-and-compare': [
     'التعلم العميق بيعتمد على الشبكات العصبية لكنه بيستخدم طبقات مخفية متعددة ومتراكبة بعمق لتعلم تمثيلات متتابعة من الحواف البسيطة وحتى بنية الوجه بالكامل.',
   ],
+  'deep-learning-leap': [
+    'التعلم العميق أحدث نقلة كبيرة بفضل ثلاثة عوامل: توافر بيانات كبيرة، وتطور القدرة الحاسوبية مثل GPU وTPU، وتطور الخوارزميات والأدوات، وانتشر في الصور والصوت واللغة الطبيعية.',
+  ],
+  'lesson2-final-summary': [
+    'ملخص الدرس الثاني في 8 نقاط أساسية مع مراجعة المصطلحات الأساسية من كتاب الوزارة.',
+  ],
   'check-layers': [
     'أسئلة سريعة على الطبقات الثلاث وحساب الخلية العصبية ووظيفة دالة التنشيط.',
   ],
@@ -57,6 +63,8 @@ export const TAG: Record<string, TagKind> = {
   'training-loss-backprop': 'how',
   'stages-generalization-overfitting': 'careful',
   'deep-learning-and-compare': 'summary',
+  'deep-learning-leap': 'story',
+  'lesson2-final-summary': 'summary',
   'check-layers': 'question',
   'check-training': 'question',
   'order-neuron': 'question',
